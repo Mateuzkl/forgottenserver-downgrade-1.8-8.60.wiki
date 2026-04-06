@@ -43,3 +43,8 @@ Impact: Eliminates crash-inducing dangling pointer references
 Keywords: Fix, Cleanup, Modernize
 Files: lua*.cpp (11 files)
 Impact: Eliminates 11 confirmed manual delete calls — memory leak risks
+
+## Smaller Changes
+
+- Add augments, weapons and armor contain a spell enhancer; imbuing them grants a random enhancer and increases the damage or can grant life, mana, or cooldown of said spell.
+https://tibia.fandom.com/wiki/Augments
