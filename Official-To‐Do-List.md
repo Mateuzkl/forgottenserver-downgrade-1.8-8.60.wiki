@@ -48,3 +48,5 @@ Impact: Eliminates 11 confirmed manual delete calls — memory leak risks
 
 - Add augments, weapons and armor contain a spell enhancer; imbuing them grants a random enhancer and increases the damage or can grant life, mana, or cooldown of said spell.
 https://tibia.fandom.com/wiki/Augments
+- Implementation of NPC Revscripts, for easier scripting.
+- Adding a Bounty system (Task or Hunted) allows players to accept tasks to earn rewards or place hunting contracts with other players. The higher your rank, the higher the bounty on your head. Players can wager items or money on hunting down specific players.
