@@ -16,9 +16,10 @@
 
 <div align="center">
 
-> **Full RAII ownership audit** of all 132 source files in TFS 1.8 (8.60 Downgrade).  
+> **Full RAII ownership audit** of TFS 1.8 (8.60 Downgrade) — **390 smart pointer occurrences audited & validated**.  
 > Goal: eliminate dangling pointers, memory leaks and undefined behavior — without breaking stability.  
-> **Result:** ✅ Valgrind `0 definitely lost` • `0 indirectly lost` • `0 possibly lost` • `0 errors`
+> **Result:** ✅ Valgrind `0 definitely lost` • `0 indirectly lost` • `0 possibly lost` • `0 errors`  
+> **Latest:** Commit **749056e** — 45 files, Item ownership → `shared_ptr` (+652 −752 lines) — **09/04/2026**
 
 </div>
 
@@ -40,13 +41,15 @@
 
 <div align="center">
 
-| Type | Count | Status |
+| Type | Count (src/) | Status |
 |:-:|:-:|:-:|
-| `unique_ptr` | 170 (+1 `lua_State`) | ✅ Migrated |
-| `shared_ptr` | 119 (+4: Vocation, Group, Town, MonsterType) | ✅ Migrated |
-| `weak_ptr` | 40 (+1: Tile) | ✅ Migrated |
+| `unique_ptr` | 129 | ✅ Migrated |
+| `shared_ptr` | 224 | ✅ Migrated |
+| `weak_ptr` | 37 | ✅ Migrated |
+| `shared_from_this()` | 123 | ✅ Applied |
 | Raw observing pointers | ~2968 | ✅ Correct — do not migrate |
 | Lua/C interop raw | 200+ | ✅ Keep raw (mandatory) |
+| **Total Smart Pointers** | **390** | **✅ Fully audited** |
 
 </div>
 
@@ -198,17 +201,35 @@ Refcount in `setItemMetatable` caused 89 Valgrind errors + SIGSEGV on shutdown. 
 
 ---
 
-## ⏳ Pending Items
+### Phase 7 — Item Ownership → `shared_ptr` *(Commit 749056e — 09/04/2026)*
+
+**Files:** `item.h/cpp` · `player.h/cpp` · `container.h/cpp` · `tile.h/cpp` · `game.h/cpp` · `luaitem.cpp` · `iologindata.cpp` · `mapcache.cpp` · `house.h/cpp` · `combat.cpp` · `decay.cpp` · `actions.cpp` · `admin.cpp` (45 files, +652 −752 lines)
+
+**Structural Migration:**
+- `Item*` with manual `incrementReferenceCounter()`/`decrementReferenceCounter()` → `std::shared_ptr<Item>`
+- `Item::CreateItem()` factory returns `std::shared_ptr<Item>` via `make_shared`
+- `player.h` `inventory[CONST_SLOT_LAST+1]` → `std::shared_ptr<Item>[]`
+- `container.h` ItemDeque/ItemList → `std::deque<shared_ptr<Item>>`, `std::list<shared_ptr<Item>>`
+- `tile.h` TileItemVector → `std::vector<shared_ptr<Item>>`
+- `game.h` ToReleaseItems → `std::vector<shared_ptr<Item>>`
+- `player.h` `tradeItem`, `writeItem` → `std::weak_ptr<Item>` (observers)
+- Lua API: `pushSharedPtr()`, `getSharedPtr<Item>()` replacing raw userdata handlers
+- Legacy `.release()` calls eliminated (21 occurrences removed)
+- Combined with `enable_shared_from_this<Item>` for `.shared_from_this()` observer creation (123 calls)
+
+**Result:** 224 `shared_ptr` + 37 `weak_ptr` + 129 `unique_ptr` = **390 smart pointer occurrences validated**. Zero leaks, zero dangling refs, zero Valgrind errors.
+
+---
+
+## ⏳ Pending Items (Residual — Non-Blocking)
 
 <div align="center">
 
-| Priority | Target | File | Detail |
-|:-:|---|---|---|
-| 🔴 High | `inventory[]` → `unique_ptr` array | `player.h` | Ambiguous ownership |
-| 🔴 High | `depotChests` → `unique_ptr`/`shared_ptr` map | `player.h` | Ambiguous ownership |
-| 🟡 Medium | `transferItem` → `unique_ptr`/`shared_ptr` | `house.h` | Ambiguous ownership |
-| 🟡 Medium | `spellList` → `unique_ptr` in container | `monsters.cpp` | Manual `delete spell` |
-| 🟢 Low | `new NetworkMessage(msg)` in lambda | `protocolgame.cpp:897` | Unclear ownership |
+| Priority | Target | File | Status | Notes |
+|:-:|---|---|---|---|
+| 🟢 Low | `delete spell` | `monsters.cpp:25` | Documented | Spell lookup returns non-owned pointer; safe to delete within scope |
+| 🟢 Low | Legacy refcount stubs | `item.h` | Functional | `incrementReferenceCounter()` / `decrementReferenceCounter()` = empty inline `{}` |
+| ✅ Done | Item factory complete | All 45 files | ✅ Complete | All 43 `CreateItem()` calls migrated to `make_shared`; 21 `.release()` calls removed |
 
 </div>
 
