@@ -235,6 +235,180 @@ Refcount in `setItemMetatable` caused 89 Valgrind errors + SIGSEGV on shutdown. 
 
 ---
 
+## 📋 Seção E — Detalhamento de Membros Raw Pointer por Arquivo
+
+### creature.h — Membros com Pointer
+
+| Declaração | Papel | Problema | Recomendação |
+|---|---|---|---|
+| `std::weak_ptr<Tile> tile` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ — Floor→shared_ptr, Creature→weak_ptr, enable_shared_from_this |
+| `std::weak_ptr<Creature> attackedCreature` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ |
+| `std::weak_ptr<Creature> master` | SHARED_OWNER | ✅ MIGRATED | weak_ptr ✓ |
+| `std::weak_ptr<Creature> followCreature` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ |
+| `std::weak_ptr<Creature> lastAttacker` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ |
+| `std::list<std::shared_ptr<Creature>> summons` | OWNER | ✅ MIGRATED | shared_ptr list ✓ — Fase 1l |
+| `ConditionList conditions` | OWNER | ✅ MIGRATED | unique_ptr list ✓ — Condition_ptr = unique_ptr |
+
+### player.h — Membros com Pointer
+
+| Declaração | Papel | Problema | Recomendação |
+|---|---|---|---|
+| `ProtocolSpectator_ptr client` | SHARED_OWNER | ✅ MIGRATED | shared_ptr ✓ |
+| `std::shared_ptr<Item> inventory[CONST_SLOT_LAST + 1]` | SHARED_OWNER | ✅ MIGRATED | shared_ptr array ✓ |
+| `std::unordered_map<uint32_t, DepotLocker_ptr> depotLockerMap` | OWNER | ✅ MIGRATED | smart_ptr map ✓ |
+| `std::unordered_map<uint32_t, std::shared_ptr<DepotChest>> depotChests` | SHARED_OWNER | ✅ MIGRATED | shared_ptr map ✓ |
+| `std::shared_ptr<RewardChest> rewardChest` | OWNER | ✅ MIGRATED | shared_ptr ✓ |
+| `std::weak_ptr<Party> party` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ |
+| `std::weak_ptr<Npc> shopOwner` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ |
+| `std::weak_ptr<Item> tradeItem` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ |
+| `std::weak_ptr<Item> writeItem` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ |
+| `std::weak_ptr<Player> tradePartner` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ — getter/setter com .lock() |
+| `std::weak_ptr<House> editHouse` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ — Fase 5b |
+| `std::unique_ptr<SchedulerTask> walkTask` | OWNER | ✅ MIGRATED | unique_ptr ✓ |
+| `std::shared_ptr<Vocation> vocation` | OBSERVER | ✅ MIGRATED | shared_ptr ✓ — g_vocations armazena shared_ptr |
+| `std::shared_ptr<Group> group` | OBSERVER | ✅ MIGRATED | shared_ptr ✓ — g_groups armazena shared_ptr |
+| `std::shared_ptr<Town> town` | OBSERVER | ✅ MIGRATED | shared_ptr ✓ — g_towns armazena shared_ptr |
+
+### monster.h — Membros com Pointer
+
+| Declaração | Papel | Problema | Recomendação |
+|---|---|---|---|
+| `std::shared_ptr<MonsterType> mType` | OBSERVER | ✅ MIGRATED | shared_ptr ✓ — Monsters dict owns, Monster shares |
+| `std::weak_ptr<Spawn> spawn` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ |
+| `CreatureWeakHashSet friendList` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ — set<weak_ptr, owner_less> |
+| `CreatureWeakList targetList` | OBSERVER | ✅ MIGRATED | weak_ptr ✓ — vector<weak_ptr> |
+
+### item.h — Membros com Pointer
+
+| Declaração | Papel | Problema | Recomendação |
+|---|---|---|---|
+| `std::variant<monostate, int64_t, string, CustomAttributeMap>` | MIGRATED | ✅ OK | std::variant ✓ — zero raw pointers, dtor automático |
+
+### npc.h — Membros com Pointer
+
+| Declaração | Papel | Problema | Recomendação |
+|---|---|---|---|
+| `Npc* npc` (NpcEventsHandler) | OBSERVER | ✅ SAFE | KEEP RAW — back-pointer child→parent, handler nunca outlives owner |
+| `std::unique_ptr<NpcScriptInterface> scriptInterface` | OWNER | ✅ MIGRATED | unique_ptr ✓ |
+| `std::set<std::shared_ptr<Player>> shopPlayerSet` | OBSERVER | ✅ MIGRATED | shared_ptr set ✓ — 6 call sites |
+| `std::set<std::shared_ptr<Player>> spectators` | OBSERVER | ✅ MIGRATED | shared_ptr set ✓ — 8 sites via getCreatureSharedRef |
+| `std::unique_ptr<NpcEventsHandler> npcEventHandler` | OWNER | ✅ MIGRATED | unique_ptr ✓ |
+
+### house.h — Membros com Pointer
+
+| Declaração | Papel | Problema | Recomendação |
+|---|---|---|---|
+| `std::weak_ptr<House> house` (Door) | OBSERVER | ✅ MIGRATED | weak_ptr ✓ — setHouse usa shared_from_this() |
+| `std::unique_ptr<AccessList> accessList` (Door) | OWNER | ✅ MIGRATED | unique_ptr ✓ |
+| `std::weak_ptr<House> house` (HouseTransferItem) | OBSERVER | ✅ MIGRATED | weak_ptr ✓ — Fase 5b |
+| `HouseTransferItem* transferItem` (House) | OWNER | ⚠️ AMBIGUOUS | → unique_ptr ou shared_ptr |
+| `HouseTileList houseTiles` | OBSERVER | ✅ OK | KEEP RAW — Map owns tiles |
+| `std::set<Door*> doorSet` | OBSERVER | ✅ OK | KEEP RAW — Map/tile owns Doors |
+
+### luascript.h — Membros com Pointer
+
+| Declaração | Papel | Problema | Recomendação |
+|---|---|---|---|
+| `lua_State* luaState` / `LuaStatePtr ownedLuaState_` | OWNER/OBSERVER | ✅ MIGRATED | unique_ptr<lua_State, Deleter> ✓ — LuaEnvironment owner |
+| `Npc* curNpc` (ScriptEnvironment) | OBSERVER | ✅ OK | KEEP RAW — set/reset per-call, não persiste |
+
+### game.h — Membros com Raw Pointer
+
+| Declaração | Papel | Problema | Recomendação |
+|---|---|---|---|
+| `unordered_map<uint32_t, std::shared_ptr<Creature>> creatureSharedRefs` | SHARED_OWNER | ✅ MIGRATED | shared_ptr âncora ✓ |
+
+---
+
+## 💀 Seção F — Alocações `new` / `delete` Manuais Detalhadas
+
+### Manual `delete` — Pontos de Risco
+
+| Arquivo | Código | Status | Notas |
+|---|---|---|---|
+| `luamonsterspell.cpp:27` | `delete *monsterSpellPtr` | ✅ __gc gerenciado | OK — delete dentro de __gc, seguro |
+| `luamodalwindow.cpp:29` | `delete *windowPtr` | ✅ __gc gerenciado | OK — delete dentro de __gc, seguro |
+| `lualoot.cpp:29` | `delete *lootPtr` | ✅ __gc gerenciado | OK — delete dentro de __gc, seguro |
+| `luaxml.cpp:38,70` | `delete *document`, `delete *node` | ✅ __gc gerenciado | OK — delete dentro de __gc, seguro |
+| `luaplayer.cpp` | `delete player` (OfflinePlayer) | ✅ __gc/__close | OK — __gc/__close deleta + nullptr (no double-free) |
+| `luanetworkmessage.cpp:31` | `delete *messagePtr` | ✅ __gc gerenciado | OK — delete dentro de __gc, seguro |
+| `luacondition.cpp:283` | `delete *conditionPtr` | ✅ __gc gerenciado | OK — delete dentro de __gc, seguro |
+| `monsters.cpp:25` | `delete spell` | ⚠️ Manual | Documentado, funcional (spell lookup retorna non-owned ptr) |
+| `mapcache.cpp` | `delete item` | ✅ RAII | OK — UnownedMapItemDeleter + unique_ptr (Fase 1k) |
+| `item.h:913-914` | `incrementReferenceCounter()` / `decrementReferenceCounter()` | ✅ Stub | OK — empty `{}` de compatibilidade |
+
+### Manual `new` — Alocações Gerenciadas
+
+| Arquivo | Código | Gerenciado? | Status |
+|---|---|---|---|
+| `item.cpp` | `Item::CreateItem(...) com make_shared` | ✅ shared_ptr | MIGRADO — ownership automático (Fase 7) |
+| `luaglobalevent.cpp` | `new GlobalEvent(...)` | ✅ __gc | PROTEGIDO — __gc/__close/delete() |
+| `luacreatureevent.cpp` | `new CreatureEvent(...)` | ✅ __gc | PROTEGIDO — __gc/__close/delete() |
+| `luaactions.cpp` | `new Action(...)` | ✅ __gc | PROTEGIDO — __gc/__close/delete() |
+| `luaspells.cpp:69,76` | `new InstantSpell / RuneSpell` | ⚠️ Sem __gc | MANTER RAW — spell lookup (non-owned), __gc causaria double-free |
+| `luaweapons.cpp` | `new WeaponMelee / Distance / Wand` | ✅ __gc | PROTEGIDO — __gc/__close/delete() com virtual dtor |
+| `luamoveevent.cpp` | `new MoveEvent(...)` | ✅ __gc | PROTEGIDO — __gc/__close/delete() |
+| `luatalkaction.cpp` | `new TalkAction(...)` | ✅ __gc | PROTEGIDO — __gc/__close/delete() |
+| `luamonsterspell.cpp` | `new MonsterSpell()` | ✅ __gc | PROTEGIDO — __gc/__close/delete() |
+| `luamodalwindow.cpp` | `new ModalWindow(...)` | ✅ __gc | PROTEGIDO — __gc/__close/delete() |
+| `lualoot.cpp` | `new Loot()` | ✅ __gc | PROTEGIDO — __gc/__close/delete() |
+| `monsters.cpp:105` | `new CombatSpell(...)` | ✅ unique_ptr | ✅ OK |
+| `monsters.cpp:126,134,140` | `new AreaCombat()` | ✅ unique_ptr | ✅ OK — Fase 1m |
+| `items.cpp:1688–1700` | `new ConditionDamage(...)` | ✅ unique_ptr | ✅ OK — Fase 1m |
+| `protocolgame.cpp:153` | `new Player(getThis())` | ✅ CreatureRef RAII | ✅ OK — Fase 4 |
+| `party.cpp:19` | `new Party(leader)` | ✅ shared_ptr | ✅ OK |
+| `scheduler.cpp:81` | `new SchedulerTask(...)` | ✅ unique_ptr | ✅ OK |
+
+---
+
+## ✅ Seção G — Módulos Já Modernizados com Smart Pointers
+
+| Módulo | Smart Pointer | Uso | Status |
+|---|---|---|---|
+| `tile.h` | unique_ptr | Item ground, TileItemVector, CreatureVector | ✅ Complete |
+| `creature.h` | weak_ptr + shared_ptr | attackedCreature, followCreature, master, lastAttacker (weak); summons (shared_ptr list) | ✅ Complete |
+| `player.h` | shared_ptr + weak_ptr + unique_ptr | client (shared), party/shopOwner/tradePartner/editHouse (weak), walkTask (unique) | ✅ Complete |
+| `protocolgame.h` | CreatureRef<Player> | RAII wrapper, 7 sites automatizados | ✅ Complete |
+| `monster.h` | weak_ptr | spawn, friendList (CreatureWeakHashSet), targetList (CreatureWeakList) | ✅ Complete |
+| `npc.h` | shared_ptr + unique_ptr | shopPlayerSet/spectators (shared), npcEventHandler/scriptInterface (unique) | ✅ Complete |
+| `house.h` | shared_ptr + weak_ptr + unique_ptr | HouseMap (shared_ptr), House (enable_shared_from_this), Door/Tile (weak_ptr) | ✅ Complete |
+| `combat.h` | unique_ptr | ValueCallback, TileCallback, AreaCombat | ✅ Complete |
+| `connection.h` | shared_ptr | Protocol, ServicePort, Connection + releaseAllProtocols() | ✅ Complete |
+| `database.h` | unique_ptr + shared_ptr | MySQL handle (custom deleter), DBResult (shared) | ✅ Complete |
+| `party.h/cpp` | shared_ptr | enable_shared_from_this + Party::create() factory | ✅ Complete |
+| `game.h/cpp` | shared_ptr | creatureSharedRefs map — âncora para weak_ptr | ✅ Complete |
+| `luaguild.cpp` | __gc handler | luaGuildDelete destroi shared_ptr<Guild> no Lua userdata | ✅ Complete |
+| `scheduler.cpp` | unique_ptr | SchedulerTask ownership | ✅ Complete |
+| `luaitem.cpp` + lua*.cpp | __gc/__close | 6+ script event types + protocolhandlers | ✅ Complete |
+
+---
+
+## 📊 Seção H — Top 20 Arquivos por Volume de Raw Pointers
+
+```
+game.h                  60+  ████████████████████████████████████████████
+game.cpp                58+  ───────────────────────────────────────────
+player.h                50+  ──────────────────────────────────────
+creature.h              45+  ─────────────────────────────────
+item.h                  40+  ──────────────────────────────
+events.h                38+  ────────────────────────────
+luascript.h             35+  ───────────────────────────
+npc.h                   30+  ──────────────────────
+combat.h                28+  ─────────────────────
+tile.h                  25+  ──────────────────
+iologindata.cpp         22+  ────────────────
+protocol.h              20+  ──────────────
+luagame.cpp             18+  ─────────────
+items.h                 16+  ────────────
+monster.h               15+  ───────────
+spells.h                12+  ─────────
+spawn.h                 11+  ────────
+database.h              10+  ───────
+container.h              9+  ──────
+```
+
+---
+
 ## 🔒 Raw Pointers That Must Stay
 
 <details>
