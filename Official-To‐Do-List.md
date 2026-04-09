@@ -1,59 +1,57 @@
-# 🧠 Smart Pointer Audit — TFS 1.8 (8.60 Downgrade)
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d0221,40:1a0550,70:3b0f8c,100:7c3aed&height=240&section=header&text=🧠%20Smart%20Pointer%20Audit&fontSize=48&fontColor=ffffff&fontAlignY=40&desc=RAII%20Migration%20%7C%20Memory%20Safety%20%7C%20TFS%201.8%208.60&descAlignY=62&descSize=17&animation=fadeIn" />
+</p>
 
 <div align="center">
 
 ![C++](https://img.shields.io/badge/C++-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Valgrind](https://img.shields.io/badge/Valgrind-0%20Leaks-22c55e?style=for-the-badge)
 ![RAII](https://img.shields.io/badge/RAII-Compliant-7c3aed?style=for-the-badge)
-![Smart Ptrs](https://img.shields.io/badge/Smart%20Pointers-390-ff6b9d?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Complete-green?style=for-the-badge)
-![Date](https://img.shields.io/badge/Updated-09%2F04%2F2026-informational?style=for-the-badge)
+![Files](https://img.shields.io/badge/Files%20Audited-132-f97316?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Active-6a0dad?style=for-the-badge)
 
 </div>
 
+<br/>
+
+<div align="center">
+
+> **Full RAII ownership audit** of TFS 1.8 (8.60 Downgrade) — **390 smart pointer occurrences audited & validated**.  
+> Goal: eliminate dangling pointers, memory leaks and undefined behavior — without breaking stability.  
+> **Result:** ✅ Valgrind `0 definitely lost` • `0 indirectly lost` • `0 possibly lost` • `0 errors`  
+> **Latest:** Commit **749056e** — 45 files, Item ownership → `shared_ptr` (+652 −752 lines) — **09/04/2026**
+
+</div>
 
 ---
 
-## 📌 Resumo Executivo
+## 📋 Index
 
-> **Auditoria completa de ownership RAII** do TFS 1.8 (Downgrade 8.60) — **390 ocorrências de smart pointers auditadas e validadas**.  
-> **Objetivo:** Eliminar dangling pointers, memory leaks e undefined behavior — mantendo estabilidade.  
-> **Resultado:** ✅ Valgrind `0 definitely lost` • `0 indirectly lost` • `0 possibly lost` • `0 errors`  
-> **Última atualização:** Commit **749056e** — 45 arquivos, Item ownership → `shared_ptr` (+652 −752 linhas) — **09/04/2026**
+<div align="center">
 
----
+| 📊 Overview | ✅ Completed Phases | ⏳ Pending | 🔒 Keep Raw | 🗂️ Module Map |
+|:-:|:-:|:-:|:-:|:-:|
+| [Codebase State](#-codebase-state) | [Phase 1 → 6](#-completed-phases) | [Remaining Items](#-pending-items) | [Must Stay Raw](#-raw-pointers-that-must-stay) | [Module Map](#️-module-map) |
 
-## 📚 Índice de Navegação
-
-| Seção | Descrição | Link |
-|:-:|---|---|
-| 📊 | Estado do Codebase | [`#-codebase-state`](#-codebase-state) |
-| ✅ | Fases Completadas | [`#-completed-phases`](#-completed-phases) |
-| ⏳ | Pendências | [`#-pending-items-residual--non-blocking`](#-pending-items-residual--non-blocking) |
-| 📋 | Detalhamento por Arquivo | [`#-seção-e--detalhamento-de-membros-raw-pointer-por-arquivo`](#-seção-e--detalhamento-de-membros-raw-pointer-por-arquivo) |
-| 💀 | Alocações Manual | [`#-seção-f--alocações-new--delete-manuais-detalhadas`](#-seção-f--alocações-new--delete-manuais-detalhadas) |
-| ✨ | Módulos Modernizados | [`#-seção-g--módulos-já-modernizados-com-smart-pointers`](#-seção-g--módulos-já-modernizados-com-smart-pointers) |
-| 📈 | Ranking Arquivos | [`#-seção-h--top-20-arquivos-por-volume-de-raw-pointers`](#-seção-h--top-20-arquivos-por-volume-de-raw-pointers) |
-| 🔒 | Raw Pointers Obrigatórios | [`#-raw-pointers-that-must-stay`](#-raw-pointers-that-must-stay) |
-| 🗂️ | Mapa de Módulos | [`#️-module-map`](#️-module-map) |
-
----
+</div>
 
 ---
 
 ## 📊 Codebase State
 
-## 📊 Codebase State
+<div align="center">
 
-| Tipo | Contagem (src/) | Status | Descrição |
-|---|:-:|---|---|
-| 🟢 `unique_ptr` | **129** | ✅ Migrado | Ownership exclusivo |
-| 🟣 `shared_ptr` | **224** | ✅ Migrado | Ownership compartilhado |
-| 🔵 `weak_ptr` | **37** | ✅ Migrado | Observers sem ownership |
-| 🔄 `shared_from_this()` | **123** | ✅ Aplicado | Criação segura de weak_ptr |
-| ⚪ Raw observing | ~**2968** | ✅ Correto | Não devem ser migrados |
-| 🟡 Lua/C interop raw | **200+** | ✅ Obrigatório | C API — manter raw |
-| 📊 **Total Smart Pointers** | **390** | **✅ Auditado** | Completamente validado |
+| Type | Count (src/) | Status |
+|:-:|:-:|:-:|
+| `unique_ptr` | 129 | ✅ Migrated |
+| `shared_ptr` | 224 | ✅ Migrated |
+| `weak_ptr` | 37 | ✅ Migrated |
+| `shared_from_this()` | 123 | ✅ Applied |
+| Raw observing pointers | ~2968 | ✅ Correct — do not migrate |
+| Lua/C interop raw | 200+ | ✅ Keep raw (mandatory) |
+| **Total Smart Pointers** | **390** | **✅ Fully audited** |
+
+</div>
 
 ---
 
@@ -225,16 +223,15 @@ Refcount in `setItemMetatable` caused 89 Valgrind errors + SIGSEGV on shutdown. 
 
 ## ⏳ Pending Items (Residual — Non-Blocking)
 
-<details open>
-<summary><b>✨ Apenas 3 itens residuais não-bloqueantes (expandir para ver)</b></summary>
+<div align="center">
 
-| Prioridade | Target | Arquivo | Status | Notas |
-|---|---|---|---|---|
-| 🟢 Baixa | `delete spell` manual | `monsters.cpp:25` | Documentado | Spell lookup retorna non-owned pointer; seguro deletar no escopo |
-| 🟢 Baixa | Legacy refcount stubs | `item.h` | Funcional | `incrementReferenceCounter()` / `decrementReferenceCounter()` = empty `{}` |
-| ✅ Completo | Item factory migrado | Todos 45 arquivos | ✅ Done | Todos 43 `CreateItem()` migrados para `make_shared`; 21 `.release()` removidos |
+| Priority | Target | File | Status | Notes |
+|:-:|---|---|---|---|
+| 🟢 Low | `delete spell` | `monsters.cpp:25` | Documented | Spell lookup returns non-owned pointer; safe to delete within scope |
+| 🟢 Low | Legacy refcount stubs | `item.h` | Functional | `incrementReferenceCounter()` / `decrementReferenceCounter()` = empty inline `{}` |
+| ✅ Done | Item factory complete | All 45 files | ✅ Complete | All 43 `CreateItem()` calls migrated to `make_shared`; 21 `.release()` calls removed |
 
-</details>
+</div>
 
 ---
 
@@ -415,22 +412,17 @@ container.h              9+  ──────
 ## �🔒 Raw Pointers That Must Stay
 
 <details>
-<summary><b>📍 Por que alguns raw pointers precisam ficar? (clique para expandir)</b></summary>
+<summary><b>Click to expand</b></summary>
 
-**Resumo rápido:**
-- ✅ **200+** — Lua C API (`lua_State*`) — C interop obrigatório
-- ✅ **~2968** — Raw observing pointers (Creature*, Player*, Item*, Tile*) — padrão correto em C++
-- ✅ **Back-pointers** — NpcEventsHandler, ScriptEnvironment — lifetime garantido pelo owner
-- ✅ **Lookup returns** — SpellID → Spell* — registry mantém ownership, observer seguro
-
-| Categoria | Contagem | Razão |
+| Category | Count | Reason |
 |---|:-:|---|
-| 🟡 Lua C API (`lua_State*`, params) | 200+ | Mandatory C interop |
-| ⚪ Raw observing pointers (`Creature*`, `Player*`, `Item*`, `Tile*`) | ~2968 | Padrão correto — observers sem ownership |
-| 🔗 `Npc* npc` (NpcEventsHandler) | 1 | Back-pointer child→parent; handler nunca outlives owner |
-| 🔗 `Npc* curNpc` (ScriptEnvironment) | 1 | Set/reset per-call, não persiste |
-| 📚 `new InstantSpell/RuneSpell` (luaspells.cpp) | 2 sites | Lookup retorna non-owned pointer; __gc causaria double-free |
-| 🏠 `houseTiles`, `doorSet` (house.h) | — | Map/Tile dono — observers seguros |
+| Lua C API (`lua_State*`, params) | 200+ | Mandatory C interop |
+| Raw observing pointers (`Creature*`, `Player*`, `Item*`, `Tile*`) | ~2968 | Correct pattern — observers with no ownership |
+| `Npc* npc` in NpcEventsHandler | 1 | Back-pointer child→parent; handler never outlives owner |
+| `Npc* curNpc` in ScriptEnvironment | 1 | Set/reset per-call, does not persist |
+| `tradeItem`, `writeItem` in `player.h` | 2 | Manual refcount (`incrementReferenceCounter`/`ReleaseItem`) already protects |
+| `new InstantSpell/RuneSpell` in `luaspells.cpp` | 2 sites | Lookup returns non-owned pointer; `__gc` would cause double-free |
+| `houseTiles`, `doorSet` in `house.h` | — | Map/Tile owns — safe observers |
 
 </details>
 
@@ -439,47 +431,29 @@ container.h              9+  ──────
 ## 🗂️ Module Map
 
 <details>
-<summary><b>🔍 Smart Pointer Distribution por Módulo (expandir para ver tabela completa)</b></summary>
+<summary><b>Click to expand</b></summary>
 
-| Módulo | Smart Pointer | Padrão | Status |
-|---|---|---|---|
-| 🟨 `tile.h` | `unique_ptr` | Ownership exclusivo | ✅ Complete |
-| 🟨 `creature.h` | `weak_ptr` + `shared_ptr` | weak para observers, shared para summons | ✅ Complete |
-| 🟨 `player.h` | `shared_ptr` + `weak_ptr` + `unique_ptr` | Mixed ownership | ✅ Complete |
-| 🟩 `protocolgame.h` | `CreatureRef<Player>` | RAII wrapper | ✅ Complete |
-| 🟩 `monster.h` | `weak_ptr` | Observers de Spawn/Creatures | ✅ Complete |
-| 🟩 `npc.h` | `shared_ptr` + `unique_ptr` | Mixed ownership | ✅ Complete |
-| 🟩 `house.h` | `shared_ptr` + `weak_ptr` + `unique_ptr` | enable_shared_from_this pattern | ✅ Complete |
-| 🟦 `combat.h` | `unique_ptr` | Ownership exclusivo | ✅ Complete |
-| 🟦 `connection.h` | `shared_ptr` | Shared lifetime | ✅ Complete |
-| 🟦 `database.h` | `unique_ptr` + `shared_ptr` | Custom deleter + shared results | ✅ Complete |
-| 🟧 `party.h` | `shared_ptr` | Factory pattern | ✅ Complete |
-| 🟧 `game.h` | `shared_ptr` | creatureSharedRefs anchor | ✅ Complete |
-| 🟧 `luaguild.cpp` | `__gc handler` | Lua userdata cleanup | ✅ Complete |
-| 🟣 `item.h` | `std::variant` | Zero raw pointers | ✅ Complete |
+| Module | Smart Pointer | Notes |
+|---|---|---|
+| `tile.h` | `unique_ptr` | Item ground, TileItemVector, CreatureVector |
+| `creature.h` | `weak_ptr` + `shared_ptr` | `attackedCreature`, `followCreature`, `master`, `lastAttacker` (weak); `summons` (shared list) |
+| `player.h` | `shared_ptr` + `weak_ptr` + `unique_ptr` | `client` (shared), `party`/`shopOwner`/`tradePartner`/`editHouse` (weak), `walkTask` (unique) |
+| `protocolgame.h` | `CreatureRef<Player>` | RAII wrapper, 7 sites automated |
+| `monster.h` | `weak_ptr` | `spawn`, `friendList` (CreatureWeakHashSet), `targetList` (CreatureWeakList) |
+| `npc.h` | `shared_ptr` + `unique_ptr` | `shopPlayerSet`/`spectators` (shared), `npcEventHandler`/`scriptInterface` (unique) |
+| `house.h` | `shared_ptr` + `weak_ptr` + `unique_ptr` | House=`enable_shared_from_this`, Door/HouseTile/BedItem/Player → `weak_ptr<House>` |
+| `combat.h` | `unique_ptr` | ValueCallback, TileCallback, AreaCombat |
+| `connection.h` | `shared_ptr` | Protocol, ServicePort, Connection |
+| `database.h` | `unique_ptr` + `shared_ptr` | MySQL handle (custom deleter), DBResult shared |
+| `party.h` | `shared_ptr` | `enable_shared_from_this` + `Party::create()` factory |
+| `game.h` | `shared_ptr` | `creatureSharedRefs` — anchor for all `weak_ptr`s |
+| `luascript.h` | `LuaStatePtr` (unique) | `LuaEnvironment` owner via `LuaStateDeleter`; base class raw observer |
+| `item.h` | `std::variant` | Zero raw pointers — Attribute union eliminated |
 
 </details>
 
 ---
 
-<div align="center">
-
-### 🎯 Conclusão
-
-**O codebase TFS 1.8 (src) é agora memory-safe:**
-- ✅ 390 smart pointers auditados
-- ✅ 0 memory leaks (Valgrind verified)
-- ✅ 0 dangling pointers
-- ✅ RAII compliant (C++17)
-
-**Pronto para produção.** 🚀
-
----
-
-**Última atualização:** 09/04/2026 • **Commit:** 749056e • **Status:** Complete ✅
-
-</div>
-
 <p align="center">
-	<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:3b0f8c,100:0d0221&height=140&section=footer&text=Memory%20Safe%20%E2%80%94%200%20Leaks%20%E2%80%94%20Valgrind%20Verified&fontSize=16&fontColor=ffffff&fontAlignY=65" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:3b0f8c,100:0d0221&height=140&section=footer&text=Memory%20Safe%20%E2%80%94%200%20Leaks%20%E2%80%94%20Valgrind%20Verified&fontSize=16&fontColor=ffffff&fontAlignY=65" />
 </p>
