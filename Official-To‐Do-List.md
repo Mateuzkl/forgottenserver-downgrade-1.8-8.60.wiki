@@ -479,3 +479,7 @@ container.h              9+  ──────
 **Última atualização:** 09/04/2026 • **Commit:** 749056e • **Status:** Complete ✅
 
 </div>
+
+<p align="center">
+	<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:3b0f8c,100:0d0221&height=140&section=footer&text=Memory%20Safe%20%E2%80%94%200%20Leaks%20%E2%80%94%20Valgrind%20Verified&fontSize=16&fontColor=ffffff&fontAlignY=65" />
+</p>
