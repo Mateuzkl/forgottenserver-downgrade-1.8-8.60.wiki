@@ -31,7 +31,7 @@
 | 🧬 Milestones | 🛡️ Security Matrix | 🏗️ Architecture | ✅ Completed Phases |
 | :--- | :--- | :--- | :--- |
 | [SHA e7d5dc7 Report](#-major-milestone-sha-e7d5dc7) | [Verified Safety](#-verified-safety-matrix) | [Advanced Refactors](#-architectural--performance-upgrades) | [Phase History 1 → 7](#-historical-validation-phases) |
-| [Current State](#-codebase-state) | [Lua Safety Net](#-lua-safety-validation) | [Risk Assessment](#-risk-assessment) | [Module Map](#️-module-map) |
+| [Current State](#-codebase-state) | [Lua Safety Net](#-lua-safety-validation) | [Smart Pointer Audit](#-smart-pointer--raw-ownership-audit) | [Module Map](#️-module-map) |
 
 </div>
 
@@ -81,11 +81,108 @@ This commit represent the most significant architectural shift in the project's 
 
 | Type | Count (src/) | Status |
 | :--- | :--- | :--- |
-| `unique_ptr` | 134 | ✅ Validated |
-| `shared_ptr` | 248 | ✅ Validated |
-| `weak_ptr` | 52 | ✅ Validated |
-| `shared_from_this()` | 132 | ✅ Verified |
+| Source files | 224 | ✅ Audited |
+| Source lines | 98,811 | ✅ Audited |
+| Smart pointer related hits | 944 | ✅ Validated |
+| `unique_ptr` / `make_unique` | 262 / 128 | ✅ Validated |
+| `shared_ptr` / `make_shared` | 416 / 68 | ✅ Validated |
+| `weak_ptr` | 70 | ✅ Validated |
+| Common raw `new T` / owning `delete T` | 0 | ✅ Resolved |
 | **Operational Score** | **96/100** | **🔥 Production Ready** |
+
+---
+
+## 🔒 Smart Pointer & Raw Ownership Audit
+
+**Status:** April 18, 2026 source audit.  
+The `src/` tree no longer contains common owning raw allocation patterns such as `new T` / `delete T` for normal engine ownership.
+
+### ✅ Completed Ownership Migrations
+
+| Area | Current Model | Status |
+| :--- | :--- | :--- |
+| `Creature`, `Player`, `Monster`, `Npc` lifetime | `shared_ptr` anchors + `weak_ptr` relationships | ✅ Done |
+| Summon / master / follow / target references | `weak_ptr` + `lock()` checks | ✅ Done |
+| `Item` lifetime | `shared_ptr<Item>` factory model | ✅ Done |
+| Conditions | `Condition_ptr = std::unique_ptr<Condition>` | ✅ Done |
+| Scheduler / dispatcher tasks | `std::unique_ptr<Task>` / `std::unique_ptr<SchedulerTask>` | ✅ Done |
+| Map tile creation | `std::unique_ptr<Tile>` through `Map::setTile()` | ✅ Done |
+| StaticTile lazy containers | `std::make_unique<TileItemVector>()` / `std::make_unique<CreatureVector>()` | ✅ Done |
+| `item.cpp` valid item registry | `std::unique_ptr<std::unordered_set<Item*>>` | ✅ Done |
+| `ItemAttributes`, `Abilities`, item condition data | `std::make_unique` | ✅ Done |
+| NPC event handlers | `std::make_unique<NpcEventsHandler>` | ✅ Done |
+| Protocol network message dispatch | `shared_ptr<NetworkMessage>` capture + `make_unique` parser handoff | ✅ Done |
+| House / bed / transfer observers | `weak_ptr` where ownership is external | ✅ Done |
+| Zones system | `shared_ptr<Zone>` registry + tile-native zone ids | ✅ Done |
+
+### ✅ Lua Binding Layer Migration
+
+The Lua binding layer used to allocate C++ objects with raw `new` and immediately pass the pointer to Lua userdata.
+That pattern has been updated to:
+
+```cpp
+auto object = std::make_unique<T>(...);
+pushUserdata<T>(L, object.release());
+```
+
+Lua remains the final owner of these userdata objects and releases them through `__gc` / `__close`.
+This preserves script compatibility while avoiding unsafe raw ownership during construction.
+
+| File | Migrated object |
+| :--- | :--- |
+| `luaactions.cpp` | `Action` |
+| `luaweapons.cpp` | `WeaponMelee`, `WeaponDistance`, `WeaponWand` |
+| `luatalkaction.cpp` | `TalkAction` |
+| `luacreatureevent.cpp` | `CreatureEvent` |
+| `luamoveevent.cpp` | `MoveEvent` |
+| `luaglobalevent.cpp` | `GlobalEvent` |
+| `lualoot.cpp` | `Loot` |
+| `luamonsterspell.cpp` | `MonsterSpell` |
+| `luamodalwindow.cpp` | `ModalWindow` |
+| `luanetworkmessage.cpp` | `NetworkMessage` |
+| `luaspells.cpp` | `InstantSpell`, `RuneSpell` |
+| `luaplayer.cpp` | `OfflinePlayer` |
+| `luaxml.cpp` | `XMLDocument`, `XMLNode` |
+
+> [!NOTE]
+> The remaining `delete *ptr` calls in Lua files are destructor hooks for userdata GC, not uncontrolled engine ownership.
+
+### ✅ Resolved Legacy Hotspots
+
+| Hotspot | Result |
+| :--- | :--- |
+| `scheduler.cpp` | `createSchedulerTaskWithStats()` returns `std::make_unique<SchedulerTask>()`. |
+| `tile.h` | StaticTile lazy item/creature vectors use `std::make_unique`. |
+| `item.cpp` | `g_validItems` registry is owned by `std::unique_ptr`. |
+| `item.h` / `items.h` | Attribute and ability lazy allocation uses `std::make_unique`. |
+| Lua binding layer | Construction uses `make_unique + release()` into Lua userdata. |
+| `map.h` AStar nodes | Parent relationship uses node-pool index instead of ambiguous owning raw pointer. |
+| `baseevents.h` | `LuaScriptInterface` raw reference documented as `ObserverPtr<LuaScriptInterface>`. |
+| `lockfree.h` | Raw storage documented as intentional allocator contract. |
+
+### 🟦 Intentional Raw Operations
+
+Some raw-looking operations are intentionally retained because they are not ownership bugs:
+
+| Area | Why it stays |
+| :--- | :--- |
+| `luascript.cpp` / `luascript.h` placement new | Constructs C++ values inside memory owned by Lua userdata (`lua_newuserdatauv`). |
+| `lockfree.h` `operator new/delete` | STL allocator must return raw unconstructed storage; containers manage object lifetime. |
+| `Game` lookup maps (`Player*`, `Item*`, `Tile*`) | Fast non-owning indexes; ownership is held by creature/item/tile containers. |
+| `House`, `Guild`, `Chat`, `Spell`, `LuaScript`, `Raid` observers | Non-owning references into longer-lived registries or active runtime objects. |
+
+> [!IMPORTANT]
+> These observers should **not** be blindly converted to `shared_ptr`.
+> Doing so would create duplicated ownership, possible cycles, and unnecessary atomic reference-counting overhead.
+> Future C++23 cleanup can document them further with an `ObserverPtr<T>` alias or `std::observer_ptr` where available.
+
+### ✅ Final Ownership Conclusion
+
+- Common owning raw `new/delete`: **0 remaining**
+- Lua userdata ownership transfer: **safe and documented**
+- Placement new: **intentional Lua userdata construction**
+- Lock-free raw storage: **intentional allocator behavior**
+- Raw pointer indexes/observers: **non-owning and compatible with current engine architecture**
 
 ---
 
