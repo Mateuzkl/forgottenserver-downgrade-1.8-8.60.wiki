@@ -1,22 +1,23 @@
-# Complete Guide to Creating NPCs using RevScript (NpcsHandler)
-### forgottenserver-downgrade-1.8-8.60
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d0221,40:1a0550,70:3b0f8c,100:7c3aed&height=240&section=header&text=%F0%9F%93%9C%20RevScript%20NPC%20System&fontSize=48&fontColor=ffffff&fontAlignY=40&desc=Advanced%20NPC%20Scripting%20Guide%20%7C%20TFS%201.8&descAlignY=62&descSize=17&animation=fadeIn" />
+</p>
+
+## 📋 Comprehensive Guide to NpcsHandler
+
+This tutorial covers everything you need to know about the modern **NpcsHandler** system, designed for high-performance and declarative NPC scripting.
 
 ---
 
-## 📋 Index
+### 📑 Index
 
-1. [Basic Structure](#1-basic-structure)
-2. [Creating the NPC Type](#2-creating-the-npc-type)
-3. [Keyword System](#3-keyword-system)
-4. [Callbacks and Responses](#4-callbacks-and-responses)
-5. [Requirements](#5-requirements)
-6. [Shop System](#6-shop-system)
-7. [Travel System](#7-travel-system)
-8. [Storage and Data](#8-storage-and-data)
-9. [Available Functions](#9-available-functions)
-10. [Complete Examples](#10-complete-examples)
+| 🏗️ Foundations | ⚙️ Mechanics | 🎒 Systems | 🆘 Extra |
+| :--- | :--- | :--- | :--- |
+| [1. Basic Structure](#1-basic-structure) | [3. Keyword System](#3-keyword-system) | [6. Shop System](#6-shop-system) | [9. Available Functions](#9-available-functions) |
+| [2. NPC Type](#2-creating-the-npc-type) | [4. Callbacks](#4-callbacks-and-responses) | [7. Travel System](#7-travel-system) | [10. Complete Examples](#10-complete-examples) |
+| | [5. Requirements](#5-requirements) | [8. Storage Data](#8-storage-and-data) | [🐛 Troubleshooting](#-troubleshooting) |
 
 ---
+
 
 ## 1. Basic Structure
 
@@ -46,6 +47,7 @@ local greet = handler:keyword(handler.greetWords)
 greet:setGreetResponse({"Hello |PLAYERNAME|!"})
 ```
 
+> [!IMPORTANT]
 > **Why use this pattern?**
 > The `NpcsHandler` approach is more concise, declarative, and avoids boilerplate event wiring.
 > It is the recommended approach for all new NPCs in TFS 1.8 downgrade.
@@ -336,6 +338,7 @@ local destinations = {
 handler:travelTo(destinations)
 ```
 
+> [!TIP]
 > The keyword `"temple"`, `"darashia"`, etc. will be automatically registered.
 > Players will be teleported after the money is removed.
 
@@ -561,13 +564,14 @@ handler:travelTo(destinations)
 
 ## Notes
 
-- Always call `npcType:defaultBehavior()` — without it the NPC will not respond to players.
-- Callback functions must always `return true, "message"`.
-- Requirements are checked **before** the callback runs.
-- A storage value of `-1` means the key has never been set.
-- `|PLAYERNAME|` and `|NPCNAME|` are automatically replaced in all response strings.
-- Use `handler.greetWords` to reference the configured greeting keywords inside keyword trees.
-- Sub-keywords only trigger **while the player is in conversation** with that NPC.
+> [!NOTE]
+> - Always call `npcType:defaultBehavior()` — without it the NPC will not respond to players.
+> - Callback functions must always `return true, "message"`.
+> - Requirements are checked **before** the callback runs.
+> - A storage value of `-1` means the key has never been set.
+> - `|PLAYERNAME|` and `|NPCNAME|` are automatically replaced in all response strings.
+> - Use `handler.greetWords` to reference the configured greeting keywords inside keyword trees.
+> - Sub-keywords only trigger **while the player is in conversation** with that NPC.
 
 ---
 

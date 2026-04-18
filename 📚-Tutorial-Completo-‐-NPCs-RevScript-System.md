@@ -1,21 +1,23 @@
-# Complete Guide to Creating NPCs using RevScript (NpcsHandler) in forgottenserver-downgrade-1.8-8.60
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d0221,40:1a0550,70:3b0f8c,100:7c3aed&height=240&section=header&text=%F0%9F%93%9C%20RevScript%20NPC%20System&fontSize=48&fontColor=ffffff&fontAlignY=40&desc=Guia%20Avan%C3%A7ado%20de%20NPCs%20%7C%20TFS%201.8%20(PT-BR)&descAlignY=62&descSize=17&animation=fadeIn" />
+</p>
+
+## 📋 Guia Completo: NpcsHandler
+
+Este tutorial cobre tudo o que você precisa saber sobre o moderno sistema **NpcsHandler**, projetado para alta performance e scripts declarativos.
 
 ---
 
-## 📋 Index
+### 📑 Índice
 
-1. Basic Structure
-2. Creating the NPC Type
-3. Keyword System
-4. Callbacks and Responses
-5. Requirements
-6. Shop System
-7. Travel System
-8. Storage and Data
-9. Available Functions
-10. Complete Examples
+| 🏗️ Fundamentos | ⚙️ Mecânicas | 🎒 Sistemas | 🆘 Extra |
+| :--- | :--- | :--- | :--- |
+| [1. Estrutura Básica](#1-estrutura-b%C3%A1sica) | [3. Sistema de Keywords](#3-keyword-system) | [6. Sistema de Loja](#6-shop-system) | [9. Fun%C3%A7%C3%B5es Dispon%C3%ADveis](#9-available-functions) |
+| [2. Tipo de NPC](#2-creating-the-npc-type) | [4. Callbacks](#4-callbacks-and-responses) | [7. Sistema de Viagem](#7-travel-system) | [10. Exemplos Completos](#10-complete-examples) |
+| | [5. Requisitos](#5-requirements) | [8. Storage e Dados](#8-storage-and-data) | [🐛 Solu%C3%A7%C3%A3o de Problemas](#-troubleshooting) |
 
 ---
+
 
 ## 1. Basic Structure
 
@@ -357,12 +359,13 @@ keyword:teleport(position)
 
 ## 10. Notes
 
-* Always use callback for complex logic
-* Return: true, "message"
-* Requirements are checked before callback
-* storage -1 = not set
-* |PLAYERNAME| is auto replaced
-* defaultBehavior() is required
+> [!NOTE]
+> * Sempre use callback para lógica complexa
+> * Retorno: true, "mensagem"
+> * Requisitos são verificados antes do callback
+> * storage -1 = não definido
+> * |PLAYERNAME| é substituído automaticamente
+> * defaultBehavior() é obrigatório
 
 ---
 

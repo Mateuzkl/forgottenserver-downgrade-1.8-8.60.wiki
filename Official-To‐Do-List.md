@@ -25,12 +25,12 @@
 
 ---
 
-## 📋 Index
+### 📑 Index
 
 <div align="center">
 
-| 📊 Overview | ✅ Completed Phases | ⏳ Pending | 🔒 Keep Raw | 🗂️ Module Map |
-|:-:|:-:|:-:|:-:|:-:|
+| 📊 Overview | ✅ Phases | ⏳ Pending | 🔒 Safety | 🗂️ Map |
+| :--- | :--- | :--- | :--- | :--- |
 | [Codebase State](#-codebase-state) | [Phase 1 → 6](#-completed-phases) | [Remaining Items](#-pending-items) | [Must Stay Raw](#-raw-pointers-that-must-stay) | [Module Map](#️-module-map) |
 
 </div>
