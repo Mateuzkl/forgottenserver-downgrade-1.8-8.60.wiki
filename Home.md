@@ -15,8 +15,10 @@ This wiki is the central hub for all technical documentation, tutorials, and dev
 | 📚 Tutorials | 🧠 Development | 🔗 External |
 | :--- | :--- | :--- |
 | [🗺️ Map Conversion Tutorial](Map-Conversion-Tutorial-‐-ServerID-to-ClientID) | [📝 Official To-Do List](Official-To‐Do-List) | [📦 Source Code](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60) |
-| [🇬🇧 NPC RevScript System](Complete-Tutorial-‐-RevScript-System-for-NPCs) | [🐛 Technical Audit](Official-To‐Do-List#-smart-pointer-audit) | [⬇️ RME ClientID](https://github.com/Mateuzkl/RME-CLIENTID) |
-| [🇧🇷 Tutorial NPCs (PT-BR)](📚-Tutorial-Completo-‐-NPCs-RevScript-System) | [📊 Codebase State](Official-To‐Do-List#-codebase-state) | [📱 Client Updater](https://github.com/Mateuzkl/Client_Mout_Updater) |
+| [🗺️ Importing Canary/Crystal Maps](Importing-Canary-Crystal-Maps-to-RME-8.60) | [🐛 Technical Audit](Official-To‐Do-List#-smart-pointer-audit) | [⬇️ RME ClientID](https://github.com/Mateuzkl/RME-CLIENTID) |
+| [🇧🇷 Importar Mapas Canary/Crystal](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60) | [📊 Codebase State](Official-To‐Do-List#-codebase-state) | [📱 Client Updater](https://github.com/Mateuzkl/Client_Mout_Updater) |
+| [🇬🇧 NPC RevScript System](Complete-Tutorial-‐-RevScript-System-for-NPCs) | | |
+| [🇧🇷 Tutorial NPCs (PT-BR)](📚-Tutorial-Completo-‐-NPCs-RevScript-System) | | |
 
 </div>
 
