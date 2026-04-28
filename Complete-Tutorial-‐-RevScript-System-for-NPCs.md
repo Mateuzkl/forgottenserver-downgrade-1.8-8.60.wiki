@@ -8,6 +8,39 @@ This tutorial covers everything you need to know about the modern **NpcsHandler*
 
 ---
 
+## Crystal Server RevScript Compatibility
+
+TFS 1.8-8.60 now loads NPC RevScripts from any direct folder inside `data/npc/`, except `data/npc/lib/`, and scans each folder recursively.
+
+Supported layout:
+
+```text
+data/npc/
+├── lib/
+│   ├── npc.lua
+│   └── crystalcompat/
+├── lua/
+├── npc_CRYSTALSERVER_REV/
+│   └── subfolder/
+│       └── Delowen.lua
+└── any_custom_folder/
+    └── nested/
+        └── npc.lua
+```
+
+Important details:
+
+- Folder names are not hardcoded. You can rename `npc_CRYSTALSERVER_REV` and it will still load.
+- Subfolders are supported automatically.
+- `.lua` files are sorted before loading.
+- Files with `#` in the filename are ignored.
+- `data/npc/lib/` is reserved for libraries and compatibility helpers.
+- Crystal-style `dofile()` calls are resolved dynamically by `data/npc/lib/crystalcompat/`.
+
+When an NPC is not found, the engine now prints a detailed English diagnostic explaining that no RevScript was registered in the scanned `data/npc/` folders and that the fallback XML file is also missing.
+
+---
+
 ### 📑 Index
 
 | 🏗️ Foundations | ⚙️ Mechanics | 🎒 Systems | 🆘 Extra |

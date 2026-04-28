@@ -5,6 +5,8 @@
 ### 🛠️ Core Doc
 - [🏠 **Home**](Home)
 - [📝 **To-Do List**](Official-To‐Do-List)
+- [**Smart Pointer + Crystal NPC Audit**](Final-Smart-Pointer-and-Crystal-NPC-Audit)
+- [**Auditoria Final PT-BR**](Auditoria-Final-Smart-Pointer-e-NPC-Crystal)
 
 ### 📚 Tutorials
 - [🗺️ **Map Conversion (ServerID → ClientID)**](Map-Conversion-Tutorial-‐-ServerID-to-ClientID)

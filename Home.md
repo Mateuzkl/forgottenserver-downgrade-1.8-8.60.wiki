@@ -21,6 +21,7 @@ This wiki is the central hub for all technical documentation, tutorials, and dev
 | [🇧🇷 Guia Sistema RevScript](📜-Sistema-RevScript-Guia-Completo) | | |
 | [🇬🇧 NPC RevScript System](Complete-Tutorial-‐-RevScript-System-for-NPCs) | | |
 | [🇧🇷 Tutorial NPCs (PT-BR)](📚-Tutorial-Completo-‐-NPCs-RevScript-System) | | |
+| [Final Smart Pointer + Crystal NPC Audit](Final-Smart-Pointer-and-Crystal-NPC-Audit) | [Auditoria Final Smart Pointer + NPC Crystal](Auditoria-Final-Smart-Pointer-e-NPC-Crystal) | |
 
 </div>
 
@@ -41,6 +42,8 @@ This is a **custom modified version** of The Forgotten Server, downgraded to pro
 
 - **ClientID Only**: No more ServerID/ClientID mismatches.
 - **Smart Pointer Audit**: Fully RAII compliant for maximum stability.
+- **Crystal NPC Compatibility**: RevScript NPC folders, renamed folders, and subfolders under `data/npc/` load automatically, except `lib/`.
+- **Definitive Valgrind Workflow**: `tools/run-valgrind.sh` runs the full memcheck profile and writes `valgrind-definitive.log`.
 - **Modern Lua**: Powered by Lua 5.4.
 - **Custom Forge System**: Advanced item progression.
 - **AutoLoot & Reward Chests**: Built-in high-performance systems.

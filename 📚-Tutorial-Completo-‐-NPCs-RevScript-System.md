@@ -8,6 +8,39 @@ Este tutorial cobre tudo o que você precisa saber sobre o moderno sistema **Npc
 
 ---
 
+## Compatibilidade com NPC RevScript do Crystal Server
+
+O TFS 1.8-8.60 agora carrega NPCs RevScript de qualquer pasta direta dentro de `data/npc/`, exceto `data/npc/lib/`, e faz busca recursiva em cada pasta.
+
+Estrutura suportada:
+
+```text
+data/npc/
+├── lib/
+│   ├── npc.lua
+│   └── crystalcompat/
+├── lua/
+├── npc_CRYSTALSERVER_REV/
+│   └── subpasta/
+│       └── Delowen.lua
+└── qualquer_pasta/
+    └── sub/
+        └── npc.lua
+```
+
+Detalhes importantes:
+
+- O nome da pasta nao e hardcoded. Pode renomear `npc_CRYSTALSERVER_REV` que continua carregando.
+- Subpastas funcionam automaticamente.
+- Arquivos `.lua` sao ordenados antes do load.
+- Arquivos com `#` no nome continuam ignorados.
+- `data/npc/lib/` fica reservado para libs e helpers de compatibilidade.
+- `dofile()` no estilo Crystal e resolvido dinamicamente por `data/npc/lib/crystalcompat/`.
+
+Quando um NPC nao e encontrado, a engine agora mostra diagnostico detalhado em ingles, dizendo que nao achou RevScript nas pastas escaneadas de `data/npc/` e que o XML fallback tambem nao existe.
+
+---
+
 ### 📑 Índice
 
 | 🏗️ Fundamentos | ⚙️ Mecânicas | 🎒 Sistemas | 🆘 Extra |

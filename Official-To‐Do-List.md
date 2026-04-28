@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d0221,40:1a0550,70:3b0f8c,100:7c3aed&height=240&section=header&text=%F0%9F%94%AC%20Stability%20%26%20Security%20Audit&fontSize=46&fontColor=ffffff&fontAlignY=40&desc=C%2B%2B23%20%7C%20RAII%20Validation%20%7C%2096%25%20Operational%20Score&descAlignY=62&descSize=17&animation=fadeIn" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d0221,40:1a0550,70:3b0f8c,100:7c3aed&height=240&section=header&text=%F0%9F%94%AC%20Stability%20%26%20Security%20Audit&fontSize=46&fontColor=ffffff&fontAlignY=40&desc=C%2B%2B23%20%7C%20RAII%20Validation%20%7C%2098%25%20Operational%20Score&descAlignY=62&descSize=17&animation=fadeIn" />
 </p>
 
 <div align="center">
 
 ![C++](https://img.shields.io/badge/C++-23-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Stability](https://img.shields.io/badge/Stability-96%25-22c55e?style=for-the-badge)
+![Stability](https://img.shields.io/badge/Stability-98%25-22c55e?style=for-the-badge)
 ![Valgrind](https://img.shields.io/badge/Valgrind-0%20Leaks-22c55e?style=for-the-badge)
 ![Safety](https://img.shields.io/badge/Security-Validated-7c3aed?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Production--Ready-6a0dad?style=for-the-badge)
@@ -81,20 +81,20 @@ This commit represent the most significant architectural shift in the project's 
 
 | Type | Count (src/) | Status |
 | :--- | :--- | :--- |
-| Source files | 224 | ✅ Audited |
-| Source lines | 98,811 | ✅ Audited |
-| Smart pointer related hits | 944 | ✅ Validated |
-| `unique_ptr` / `make_unique` | 262 / 128 | ✅ Validated |
-| `shared_ptr` / `make_shared` | 416 / 68 | ✅ Validated |
-| `weak_ptr` | 70 | ✅ Validated |
+| Source files | 230 | ✅ Audited |
+| Source lines | 101,770 | ✅ Audited |
+| Smart pointer related hits | 583 | ✅ Validated |
+| `unique_ptr` / `make_unique` | 130 / 128 | ✅ Validated |
+| `shared_ptr` / `make_shared` | 373 / 75 | ✅ Validated |
+| `weak_ptr` | 84 | ✅ Validated |
 | Common raw `new T` / owning `delete T` | 0 | ✅ Resolved |
-| **Operational Score** | **96/100** | **🔥 Production Ready** |
+| **Operational Score** | **98/100** | **🔥 Production Ready** |
 
 ---
 
 ## 🔒 Smart Pointer & Raw Ownership Audit
 
-**Status:** April 18, 2026 source audit.  
+**Status:** April 28, 2026 source audit.
 The `src/` tree no longer contains common owning raw allocation patterns such as `new T` / `delete T` for normal engine ownership.
 
 ### ✅ Completed Ownership Migrations
@@ -111,6 +111,8 @@ The `src/` tree no longer contains common owning raw allocation patterns such as
 | `item.cpp` valid item registry | `std::unique_ptr<std::unordered_set<Item*>>` | ✅ Done |
 | `ItemAttributes`, `Abilities`, item condition data | `std::make_unique` | ✅ Done |
 | NPC event handlers | `std::make_unique<NpcEventsHandler>` | ✅ Done |
+| NPC RevScript loader | recursive scan of every `data/npc/` folder except `lib/` | ✅ Done |
+| Crystal NPC compatibility | dynamic `dofile()` fallback, renamed folders, subfolders | ✅ Done |
 | Protocol network message dispatch | `shared_ptr<NetworkMessage>` capture + `make_unique` parser handoff | ✅ Done |
 | House / bed / transfer observers | `weak_ptr` where ownership is external | ✅ Done |
 | Zones system | `shared_ptr<Zone>` registry + tile-native zone ids | ✅ Done |
@@ -186,6 +188,78 @@ Some raw-looking operations are intentionally retained because they are not owne
 
 ---
 
+## ✅ Crystal Server NPC Compatibility
+
+The NPC subsystem now supports imported Crystal Server RevScript NPC packs without hardcoded folder names.
+
+### Supported Layout
+
+```text
+data/npc/
+├── lib/
+│   ├── npc.lua
+│   └── crystalcompat/
+├── lua/
+├── npc_CRYSTALSERVER_REV/
+│   └── subfolder/
+│       └── Delowen.lua
+└── any_custom_folder/
+    └── nested/
+        └── npc.lua
+```
+
+### Completed Behavior
+
+| Feature | Status |
+| :--- | :--- |
+| Scan every direct folder in `data/npc/` except `lib/` | ✅ Done |
+| Recursive `.lua` discovery in subfolders | ✅ Done |
+| Sorted script loading | ✅ Done |
+| Ignore files containing `#` | ✅ Done |
+| Renamed Crystal folder support | ✅ Done |
+| Dynamic Crystal-style `dofile()` fallback | ✅ Done |
+| English diagnostics when an NPC is missing | ✅ Done |
+| XML fallback with malformed XML error reporting | ✅ Done |
+| Focus movement fix for XML / Crystal Lua / RevScript NPCs | ✅ Done |
+
+NPCs now stop walking while focused on a player and only resume random walking after focus is lost. This matches the expected RevScript behavior.
+
+---
+
+## ✅ Definitive Valgrind Workflow
+
+Run:
+
+```bash
+bash tools/run-valgrind.sh
+```
+
+The helper now builds the Valgrind preset, copies the binary to `./tfs`, keeps the runtime working directory at the repository root, and runs the definitive memcheck command:
+
+```bash
+valgrind \
+  --tool=memcheck \
+  --leak-check=full \
+  --show-leak-kinds=definite \
+  --track-origins=yes \
+  --num-callers=50 \
+  --leak-resolution=high \
+  --error-limit=no \
+  --expensive-definedness-checks=yes \
+  --partial-loads-ok=yes \
+  --log-file=valgrind-definitive.log \
+  ./tfs
+```
+
+Expected clean result:
+
+```text
+All heap blocks were freed -- no leaks are possible
+ERROR SUMMARY: 0 errors from 0 contexts
+```
+
+---
+
 ## 🔒 Lua Safety Validation
 
 The engine now utilizes a specialized validation layer for all Lua-exposed objects:
@@ -235,5 +309,5 @@ The engine now utilizes a specialized validation layer for all Lua-exposed objec
 ---
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:3b0f8c,100:0d0221&height=140&section=footer&text=Production%20Verified%20%E2%80%94%20C%2B%2B23%20%E2%80%94%2096%25%20Score&fontSize=16&fontColor=ffffff&fontAlignY=65" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c3aed,50:3b0f8c,100:0d0221&height=140&section=footer&text=Production%20Verified%20%E2%80%94%20C%2B%2B23%20%E2%80%94%2098%25%20Score&fontSize=16&fontColor=ffffff&fontAlignY=65" />
 </p>
