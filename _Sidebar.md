@@ -10,6 +10,7 @@
 
 ### 📚 Tutorials
 - [🗺️ **Map Conversion (ServerID → ClientID)**](Map-Conversion-Tutorial-‐-ServerID-to-ClientID)
+- [🇧🇷 **Conversão de Mapa (ServerID → ClientID)**](📋-Tutorial-de-Conversão-de-Mapa-‐-ServerID-para-ClientID)
 - [🗺️ **Importing Any Map to RME 8.60**](Importing-Canary-Crystal-Maps-to-RME-8.60)
 - [🇧🇷 **Importar Qualquer Mapa para RME 8.60**](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60)
 - [📜 **RevScript System Guide**](RevScript-System-Complete-Guide)
