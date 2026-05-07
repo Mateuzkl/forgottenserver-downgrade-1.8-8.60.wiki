@@ -14,9 +14,9 @@ This wiki is the central hub for all technical documentation, tutorials, and dev
 
 | 📚 Tutorials | 🧠 Development | 🔗 External |
 | :--- | :--- | :--- |
-| [🗺️ Map Conversion Tutorial](Map-Conversion-Tutorial-‐-ServerID-to-ClientID) | [📝 Official To-Do List](Official-To‐Do-List) | [📦 Source Code](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60) |
-| [🗺️ Importing Canary/Crystal Maps](Importing-Canary-Crystal-Maps-to-RME-8.60) | [🐛 Technical Audit](Official-To‐Do-List#-smart-pointer-audit) | [⬇️ RME ClientID](https://github.com/Mateuzkl/RME-CLIENTID) |
-| [🇧🇷 Importar Mapas Canary/Crystal](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60) | [📊 Codebase State](Official-To‐Do-List#-codebase-state) | [📱 Client Updater](https://github.com/Mateuzkl/Client_Mout_Updater) |
+| [🗺️ Map Conversion (ServerID → ClientID)](Map-Conversion-Tutorial-‐-ServerID-to-ClientID) | [📝 Official To-Do List](Official-To‐Do-List) | [📦 Source Code](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60) |
+| [🗺️ Importing Any Map to RME 8.60](Importing-Canary-Crystal-Maps-to-RME-8.60) | [🐛 Technical Audit](Official-To‐Do-List#-smart-pointer-audit) | [⬇️ RME ClientID](https://github.com/Mateuzkl/RME-CLIENTID) |
+| [🇧🇷 Importar Qualquer Mapa para RME 8.60](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60) | [📊 Codebase State](Official-To‐Do-List#-codebase-state) | [📱 Client Updater](https://github.com/Mateuzkl/Client_Mout_Updater) |
 | [📜 RevScript System Guide](RevScript-System-Complete-Guide) | | |
 | [🇧🇷 Guia Sistema RevScript](📜-Sistema-RevScript-Guia-Completo) | | |
 | [🇬🇧 NPC RevScript System](Complete-Tutorial-‐-RevScript-System-for-NPCs) | | |

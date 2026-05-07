@@ -10,8 +10,8 @@
 
 ### 📚 Tutorials
 - [🗺️ **Map Conversion (ServerID → ClientID)**](Map-Conversion-Tutorial-‐-ServerID-to-ClientID)
-- [🗺️ **Importing Canary/Crystal Maps**](Importing-Canary-Crystal-Maps-to-RME-8.60)
-- [🇧🇷 **Importar Mapas Canary/Crystal**](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60)
+- [🗺️ **Importing Any Map to RME 8.60**](Importing-Canary-Crystal-Maps-to-RME-8.60)
+- [🇧🇷 **Importar Qualquer Mapa para RME 8.60**](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60)
 - [📜 **RevScript System Guide**](RevScript-System-Complete-Guide)
 - [🇧🇷 **Guia Sistema RevScript**](📜-Sistema-RevScript-Guia-Completo)
 - [🇬🇧 **NPC RevScript**](Complete-Tutorial-‐-RevScript-System-for-NPCs)

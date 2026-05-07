@@ -1,286 +1,239 @@
-# 🗺️ Importing Canary/Crystal Maps to RME 8.60
+# 🗺️ Importing Any Map to RME 8.60
 
-> **Complete guide to downgrade and import maps from Canary or Crystal Server to TFS 1.8 Downgrade 8.60**
+> **Complete guide to import maps from any source (Canary, Crystal, custom, or any OT server) into RME for use with TFS 1.8 Downgrade 8.60**
+
+---
+
+## ❓ Which Tutorial Do You Need?
+
+Before you begin, understand **what type of map** you have:
+
+```
+ ┌─────────────────────────────────────────────┐
+ │        Does your map use ServerID?           │
+ └──────────────┬──────────────┬────────────────┘
+              YES              NO (or unsure)
+                │              │
+                ▼              ▼
+ ┌──────────────────┐  ┌──────────────────────────┐
+ │ FIRST: Convert   │  │ Go directly to Step 1    │
+ │ ServerID→ClientID│  │ of THIS tutorial.        │
+ │                  │  │                          │
+ │ See: Conversion  │  │ Import automatically     │
+ │ Tutorial         │  │ converts the version!    │
+ └──────────────────┘  └──────────────────────────┘
+```
+
+### How do I know if my map uses ServerID?
+
+- **Custom map** (you built it yourself) → Does NOT use ServerID. Just import directly.
+- **Map from Canary, Crystal, modern TFS** → May use ServerID. If items look wrong after importing, [convert ServerID → ClientID](Map-Conversion-Tutorial-‐-ServerID-to-ClientID) first.
+- **Map already made in RME-CLIENTID** → Already ClientID. Import directly.
 
 ---
 
 ## 📋 Overview
 
-This tutorial will guide you through the process of importing maps from **Canary** or **Crystal Server** (modern TFS forks) into the **RME-CLIENTID** editor for use with **TFS 1.8 Downgrade 8.60**.
+This works for **any .otbm map**:
+
+- ✅ Canary, Crystal, OTServBR, any TFS fork
+- ✅ Custom maps you built yourself
+- ✅ Maps from any client version (10.x, 11.x, 12.x, 13.x)
+
+### ⚡ Key Concept
+
+When you create a **new empty map** at version 8.60 and **import** your map into it, **the import automatically converts** to 8.60. You do **NOT** need to manually convert versions!
 
 ### What you'll need:
 
-- ✅ RME-CLIENTID (modified map editor)
-- ✅ CipSoft 8.60 client files (SPR/DAT)
-- ✅ Source map from Canary or Crystal Server
-- ✅ Patience (import can take 1-2 minutes)
+- ✅ RME with ClientID support (RME-CLIENTID by Mateuzkl **or** RME by Marcelo)
+- ✅ SPR/DAT files — from **OTCv8 or CipSoft client** (both work!)
+- ✅ Your source map (`.otbm` file)
 
 ---
 
-## 🔧 Step 1 — Download and Setup RME-CLIENTID
+## 🔧 Step 1 — Download and Setup RME
 
-### 1.1 Download RME-CLIENTID
+### 1.1 Download a Compatible RME
 
-**Repository**: [github.com/Mateuzkl/RME-CLIENTID](https://github.com/Mateuzkl/RME-CLIENTID)  
-**Releases**: [github.com/Mateuzkl/RME-CLIENTID/releases](https://github.com/Mateuzkl/RME-CLIENTID/releases)
+Pick **one**:
 
-1. Go to the **Releases** page
-2. Download the latest version (`.zip` or `.7z`)
-3. Extract all files to a folder (e.g., `C:\RME-CLIENTID\`)
+| Option | Link |
+|:---|:---|
+| **RME-CLIENTID** (Mateuzkl) | [GitHub Releases](https://github.com/Mateuzkl/RME-CLIENTID/releases) |
+| **RME by Marcelo** | Check OTLand or community channels |
 
-### 1.2 Download CipSoft Client Files
+Extract all files to a folder (e.g., `C:\RME-CLIENTID\`).
 
-**Repository**: [github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount](https://github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount)
+### 1.2 Get SPR and DAT Files
 
-1. Download the **SPR** and **DAT** files from the repository
-2. Extract them to the RME folder (same folder as `RME.exe`)
+**Either of these works — choose one:**
 
-> ⚠️ **Important**: Use **CipSoft client files only** — do NOT use OTC client files
+| Source | Where to get |
+|:---|:---|
+| **OTCv8 Classic** | Use `.spr` and `.dat` from your OTCv8 folder |
+| **CipSoft 8.60** | [Client-cip-8.60-with-DLL-Mount](https://github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount) |
+
+> ⚠️ **Both OTCv8 and CipSoft SPR/DAT work perfectly.** Use whichever you already have.
 
 ---
 
 ## ⚙️ Step 2 — Configure RME
 
-### 2.1 Launch RME
-
-1. Open `RME.exe` from the folder where you extracted it
-
-### 2.2 Configure Preferences
-
-1. Go to **Preferences** (or **Configurações** in Portuguese)
-2. Select **Client Version**: `8.60`
-3. **Uncheck** the option: `Check File Signatures`
-4. Select the **CipSoft SPR/DAT** files you downloaded in Step 1.2
-5. Click **Apply**, then **OK**
-
-### Visual Reference:
+1. Open `RME.exe`
+2. Go to **Preferences**
+3. Select your **SPR** and **DAT** files (OTCv8 or CipSoft)
+4. **Uncheck** `Check File Signatures` ← **Mandatory!**
+5. Set **Client Version** to `8.60`
+6. Click **Apply** → **OK**
 
 ```
 Preferences
+├── SPR File: [your .spr file]
+├── DAT File: [your .dat file]
+├── ☐ Check File Signatures  ← UNCHECK THIS!
 ├── Client Version: 8.60
-├── ☐ Check File Signatures (UNCHECKED)
-├── Client Data Directory: [path to SPR/DAT files]
 └── [Apply] [OK]
 ```
 
+> 🔴 If you don't uncheck "Check File Signatures", RME will reject your files!
+
 ---
 
-## 📥 Step 3 — Import the Map
+## 📥 Step 3 — Create New Map and Import
 
-### 3.1 Create a New Map
+### 3.1 Create a New Empty Map
 
-1. Go to **File → New**
+**File → New** — this creates an empty map at version 8.60.
 
-### 3.2 Import Canary/Crystal Map
+> 💡 This is essential! The new map sets the target version. Import will convert automatically.
 
-1. Go to **File → Import → Import Map**
-2. Browse and select your Canary or Crystal `.otbm` map file
+### 3.2 Import Your Map
+
+1. **File → Import → Import Map**
+2. Select your `.otbm` file (from any source)
 3. Click **Open**
 
 ### 3.3 Wait for Import
 
-- ⏱️ Import time: **1-2 minutes** (depending on map size and PC specs)
-- ⚠️ If dialog boxes appear, click **OK** and wait for the process to finish
-- 🔄 Do NOT close RME during import
+- ⏱️ Takes **1-5 minutes** depending on map size
+- ⚠️ **Error dialogs may appear** — click **OK** on each, let import continue
+- 🔄 Do NOT close RME while importing!
+
+> 💡 Errors are normal — items from newer versions that don't exist in 8.60 are skipped.
 
 ---
 
 ## ✅ Step 4 — Verify and Save
 
-### 4.1 Verify Map Version
+### 4.1 Check Version
 
 1. Press **Ctrl + P** (Map Properties)
-2. Confirm the version is set to **8.6**
-3. If not, change it to `8.6` and click **OK**
+2. Confirm version is **8.6**
+3. If not, change to `8.6` and click **OK**
 
-### 4.2 Save the Map
+### 4.2 Save
 
-1. Go to **File → Save As** (or press **Ctrl + Alt + S**)
-2. Choose a filename ending in `.otbm` (e.g., `world.otbm`)
-3. Click **Save**
+1. **File → Save As** (or **Ctrl + Alt + S**)
+2. Name it (e.g., `world.otbm`)
+3. **Save**
 
-> ✅ Your map is now saved in 8.60 format!
-
----
-
-## 🐉 Step 5 — Add Monsters and NPCs
-
-### 5.1 Configure Creatures in RME
-
-Monsters and NPCs won't appear in the editor palette by default. You need to register them manually.
-
-#### 5.1.1 Locate `creatures.xml`
-
-1. Navigate to: `%APPDATA%\RME\` (Windows)
-   - Press **Win + R**, type `%appdata%`, press Enter
-   - Open the `RME` folder
-2. Open `creatures.xml` in a text editor (Notepad++, VSCode, etc.)
-
-#### 5.1.2 Add Creature Entries
-
-Add entries for each monster and NPC you want to appear in the palette:
-
-```xml
-<creature name="Dragon" type="monster" />
-<creature name="Demon" type="monster" />
-<creature name="Rashid" type="npc" />
-```
-
-#### 5.1.3 Save and Restart RME
-
-1. Save `creatures.xml`
-2. Close and reopen RME
-3. Creatures will now appear in the **Creatures Palette**
+> ✅ **Done!** Your map is saved in 8.60 format!
 
 ---
 
-## 🗺️ Step 6 — Import Spawn Data
+## 🗺️ Copying Parts Between Maps
 
-Even after adding creatures to the palette, they won't appear on the map yet. You need to import spawn data.
+You can also copy specific areas from one map to another:
 
-### 6.1 Locate Spawn Files
+1. Open your main map in RME
+2. **File → Import → Import Map** to merge another map in
+3. Or open a second map, select an area, **Ctrl+C** / **Ctrl+V** between maps
 
-From your **Canary** or **Crystal** server, locate:
+---
 
-- `data/world/yourmap-spawn.xml` (or `monster.xml`)
-- `data/world/yourmap-npc.xml` (or `npc.xml`)
+## 🐉 Step 5 — Spawns (Monsters and NPCs)
 
-### 6.2 Merge Spawn Files
+### The Problem
 
-You need to combine both files into a single `world-spawn.xml`:
+Canary/Crystal use separate files (`monster.xml` + `npc.xml`). TFS 1.8 Downgrade uses one `world-spawn.xml`.
 
-#### Option A: Manual Merge
+### Merge into One File
 
-1. Open both `monster.xml` and `npc.xml` in a text editor
-2. Copy all `<spawn>` entries from both files
-3. Create a new file called `world-spawn.xml`
-4. Paste all entries into the new file
-5. Ensure the XML structure is valid:
+**Easiest method**: Give both files to an AI and ask it to merge them.
+
+**Manual method**: Create `world-spawn.xml` combining all `<spawn>` entries:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <spawns>
-    <!-- Monster spawns -->
+    <!-- From monster.xml -->
     <spawn centerx="1000" centery="1000" centerz="7" radius="5">
         <monster name="Dragon" x="0" y="0" z="0" spawntime="60" />
     </spawn>
-    
-    <!-- NPC spawns -->
+
+    <!-- From npc.xml -->
     <spawn centerx="1005" centery="1005" centerz="7" radius="1">
         <npc name="Rashid" x="0" y="0" z="0" />
     </spawn>
 </spawns>
 ```
 
-#### Option B: Use a Script (Advanced)
+Place `world-spawn.xml` in your server's `data/world/` folder.
 
-If you have many spawns, consider writing a script to merge them automatically.
+### Register Creatures in RME (Optional)
 
-### 6.3 Place Spawn File
+To see creatures in RME's palette: open `%APPDATA%\RME\creatures.xml` and add entries:
 
-1. Copy `world-spawn.xml` to your server's `data/world/` folder
-2. Replace the old spawn file if it exists
-
-### 6.4 Reload RME
-
-1. Close RME
-2. Reopen RME
-3. Open your map (`world.otbm`)
-4. Monsters and NPCs should now appear on the map! 🎉
+```xml
+<creature name="Dragon" type="monster" />
+<creature name="Rashid" type="npc" />
+```
 
 ---
 
 ## 🛠️ Troubleshooting
 
-### Problem: Creatures don't appear in the palette
-
-**Cause**: `creatures.xml` not configured  
-**Solution**: Follow Step 5.1 to add creature entries manually
-
-### Problem: Creatures appear in palette but not on the map
-
-**Cause**: Spawn data not imported  
-**Solution**: Follow Step 6 to merge and import spawn files
-
-### Problem: Map import fails or crashes
-
-**Cause**: Incompatible client files or corrupted map  
-**Solution**:
-- Verify you're using **CipSoft SPR/DAT** files (not OTC)
-- Try importing a smaller test map first
-- Check RME logs for error messages
-
-### Problem: Items appear as "?" or invisible
-
-**Cause**: Item IDs don't exist in 8.60 client  
-**Solution**:
-- Some modern items from Canary/Crystal don't exist in 8.60
-- Manually replace them with equivalent 8.60 items in RME
-
-### Problem: Map version is wrong after import
-
-**Cause**: RME didn't auto-detect version  
-**Solution**: Press **Ctrl + P** and manually set version to `8.6`
+| Problem | Cause | Fix |
+|:---|:---|:---|
+| Items show as "?" | Item doesn't exist in 8.60 | Replace with 8.60 equivalent in RME |
+| RME crashes on import | Large/corrupted map | Try smaller portion first |
+| Wrong version after import | RME didn't set it | Ctrl+P → set to 8.6 → save again |
+| Creatures missing | Spawn file not loaded | Follow Step 5 |
+| Server crashes | Map uses ServerID | [Convert to ClientID](Map-Conversion-Tutorial-‐-ServerID-to-ClientID) first |
 
 ---
 
 ## 📌 Important Notes
 
-### ⚠️ Compatibility Warnings
+> 🟢 **You do NOT need to manually convert** from 11.x/12.x/13.x to 8.60. Import does it automatically!
 
-- 🔴 **Modern items**: Items added after client 8.60 will not display correctly
-- 🔴 **Custom sprites**: Custom sprites from Canary/Crystal won't work unless you add them to your 8.60 client
-- 🟡 **Spawn rates**: You may need to adjust spawn times for balance
-- 🟢 **Terrain and structures**: Generally import without issues
+> 🟢 **Both OTCv8 and CipSoft SPR/DAT work.** No difference in results.
 
-### 💡 Pro Tips
-
-1. **Backup everything**: Always keep a copy of the original map before importing
-2. **Test incrementally**: Import a small section first to verify the process works
-3. **Document changes**: Keep notes on any manual adjustments you make
-4. **Use version control**: Track your map changes with Git
-5. **Verify spawns**: Walk through the map in-game to ensure spawns are correct
+- 🔴 Modern items (post-8.60) won't display
+- 🔴 Custom sprites from modern servers need to be added to your 8.60 client
+- 🟢 Terrain and structures import fine
 
 ---
 
-## 📦 Post-Import Checklist
+## 📦 Quick Summary (TL;DR)
 
-After importing your map, verify:
-
-- [ ] Map loads without errors in RME
-- [ ] Map version is set to 8.6
-- [ ] Terrain and structures look correct
-- [ ] Creatures appear in the palette
-- [ ] Spawns are visible on the map
-- [ ] Teleports and doors work correctly
-- [ ] Quest items are in the right places
-- [ ] ActionID and UniqueID values are preserved
-- [ ] Map saves successfully as `.otbm`
+1. Open RME → select SPR/DAT (OTCv8 or CipSoft) → uncheck signatures → version 8.60
+2. **File → New** (empty 8.60 map)
+3. **File → Import → Import Map** → select your .otbm
+4. Wait (ignore errors)
+5. **Ctrl+P** → confirm version 8.6
+6. **Save As** → done!
+7. Spawns: merge monster.xml + npc.xml into one file
 
 ---
 
-## 🔗 Additional Resources
+## 🔗 Resources
 
-- **RME-CLIENTID Repository**: [github.com/Mateuzkl/RME-CLIENTID](https://github.com/Mateuzkl/RME-CLIENTID)
-- **CipSoft Client Files**: [github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount](https://github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount)
-- **TFS 1.8 Downgrade Repository**: [github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60)
-- **Map Conversion Tutorial**: [ServerID to ClientID Guide](Map-Conversion-Tutorial-‐-ServerID-to-ClientID)
-
----
-
-## ❓ Need Help?
-
-If you encounter issues during the import process:
-
-1. **Check this tutorial** for common problems
-2. **Search existing issues** on GitHub
-3. **Open a new issue** with:
-   - Source server (Canary or Crystal)
-   - Map size and complexity
-   - Error messages or screenshots
-   - Steps to reproduce the problem
-
-👉 [Open an Issue on GitHub](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60/issues)
+- **RME-CLIENTID**: [github.com/Mateuzkl/RME-CLIENTID](https://github.com/Mateuzkl/RME-CLIENTID)
+- **CipSoft Client**: [github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount](https://github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount)
+- **TFS 1.8 Downgrade**: [github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60)
+- **ServerID → ClientID**: [Conversion Tutorial](Map-Conversion-Tutorial-‐-ServerID-to-ClientID)
 
 ---
 
