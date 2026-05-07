@@ -4,9 +4,21 @@
 
 ---
 
-## ❓ Which Tutorial Do You Need?
+## 🚀 The #1 Shortcut Most People Miss
 
-Before you begin, understand **what type of map** you have:
+> ⚠️ **READ THIS FIRST — it will save you HOURS of work!**
+>
+> When you create a **new empty map** at version 8.60 in RME and then **import** your map into it, **the import automatically converts the version to 8.60**.
+>
+> - ✅ Map from 12.x? **Auto-converted to 8.60** on import
+> - ✅ Map from 13.x? **Auto-converted to 8.60** on import
+> - ✅ Map from 10.x? **Auto-converted to 8.60** on import
+>
+> **You do NOT need to manually downgrade the version.** This single step replaces external conversion tools and multiple intermediate steps.
+
+---
+
+## ❓ Which Tutorial Do You Need?
 
 ```
  ┌─────────────────────────────────────────────┐
@@ -26,28 +38,20 @@ Before you begin, understand **what type of map** you have:
 
 ### How do I know if my map uses ServerID?
 
-- **Custom map** (you built it yourself) → Does NOT use ServerID. Just import directly.
-- **Map from Canary, Crystal, modern TFS** → May use ServerID. If items look wrong after importing, [convert ServerID → ClientID](Map-Conversion-Tutorial-‐-ServerID-to-ClientID) first.
-- **Map already made in RME-CLIENTID** → Already ClientID. Import directly.
+- **Custom map** (you built it) → No ServerID. Import directly.
+- **Canary, Crystal, modern TFS** → May use ServerID. If items look wrong after import, [convert first](Map-Conversion-Tutorial-‐-ServerID-to-ClientID).
+- **Made in RME-CLIENTID** → Already ClientID. Import directly.
 
 ---
 
 ## 📋 Overview
 
-This works for **any .otbm map**:
-
-- ✅ Canary, Crystal, OTServBR, any TFS fork
-- ✅ Custom maps you built yourself
-- ✅ Maps from any client version (10.x, 11.x, 12.x, 13.x)
-
-### ⚡ Key Concept
-
-When you create a **new empty map** at version 8.60 and **import** your map into it, **the import automatically converts** to 8.60. You do **NOT** need to manually convert versions!
+Works for **any .otbm map**: Canary, Crystal, OTServBR, any TFS fork, custom maps, any client version (10.x–13.x).
 
 ### What you'll need:
 
 - ✅ RME with ClientID support (RME-CLIENTID by Mateuzkl **or** RME by Marcelo)
-- ✅ SPR/DAT files — from **OTCv8 or CipSoft client** (both work!)
+- ✅ SPR/DAT files — from **OTCv8 or CipSoft** (both work!)
 - ✅ Your source map (`.otbm` file)
 
 ---
@@ -55,8 +59,6 @@ When you create a **new empty map** at version 8.60 and **import** your map into
 ## 🔧 Step 1 — Download and Setup RME
 
 ### 1.1 Download a Compatible RME
-
-Pick **one**:
 
 | Option | Link |
 |:---|:---|
@@ -67,25 +69,22 @@ Extract all files to a folder (e.g., `C:\RME-CLIENTID\`).
 
 ### 1.2 Get SPR and DAT Files
 
-**Either of these works — choose one:**
+> 💡 **Both OTCv8 and CipSoft SPR/DAT produce identical results.** There is **zero difference** — use whichever you already have. Don't overthink this step.
 
 | Source | Where to get |
 |:---|:---|
-| **OTCv8 Classic** | Use `.spr` and `.dat` from your OTCv8 folder |
+| **OTCv8 Classic** | `.spr` and `.dat` from your OTCv8 folder |
 | **CipSoft 8.60** | [Client-cip-8.60-with-DLL-Mount](https://github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount) |
-
-> ⚠️ **Both OTCv8 and CipSoft SPR/DAT work perfectly.** Use whichever you already have.
 
 ---
 
 ## ⚙️ Step 2 — Configure RME
 
 1. Open `RME.exe`
-2. Go to **Preferences**
-3. Select your **SPR** and **DAT** files (OTCv8 or CipSoft)
-4. **Uncheck** `Check File Signatures` ← **Mandatory!**
-5. Set **Client Version** to `8.60`
-6. Click **Apply** → **OK**
+2. **Preferences** → select **SPR** and **DAT** files
+3. **Uncheck** `Check File Signatures` ← **Mandatory!**
+4. Set **Client Version** to `8.60`
+5. **Apply** → **OK**
 
 ```
 Preferences
@@ -104,9 +103,9 @@ Preferences
 
 ### 3.1 Create a New Empty Map
 
-**File → New** — this creates an empty map at version 8.60.
+**File → New** — creates an empty map at version 8.60.
 
-> 💡 This is essential! The new map sets the target version. Import will convert automatically.
+> ⚠️ **This is the magic step!** By creating a new 8.60 map first, you set the target version. When you import ANY map into it, RME **automatically converts everything to 8.60 format**. No external tools, no intermediate steps. This shortcut alone saves you from converting between versions one by one.
 
 ### 3.2 Import Your Map
 
@@ -117,7 +116,7 @@ Preferences
 ### 3.3 Wait for Import
 
 - ⏱️ Takes **1-5 minutes** depending on map size
-- ⚠️ **Error dialogs may appear** — click **OK** on each, let import continue
+- ⚠️ **Error dialogs may appear** — click **OK** on each, let it continue
 - 🔄 Do NOT close RME while importing!
 
 > 💡 Errors are normal — items from newer versions that don't exist in 8.60 are skipped.
@@ -126,17 +125,8 @@ Preferences
 
 ## ✅ Step 4 — Verify and Save
 
-### 4.1 Check Version
-
-1. Press **Ctrl + P** (Map Properties)
-2. Confirm version is **8.6**
-3. If not, change to `8.6` and click **OK**
-
-### 4.2 Save
-
-1. **File → Save As** (or **Ctrl + Alt + S**)
-2. Name it (e.g., `world.otbm`)
-3. **Save**
+1. **Ctrl + P** (Map Properties) → confirm version is **8.6**
+2. **File → Save As** (or **Ctrl + Alt + S**) → name it (e.g., `world.otbm`) → **Save**
 
 > ✅ **Done!** Your map is saved in 8.60 format!
 
@@ -144,11 +134,8 @@ Preferences
 
 ## 🗺️ Copying Parts Between Maps
 
-You can also copy specific areas from one map to another:
-
-1. Open your main map in RME
-2. **File → Import → Import Map** to merge another map in
-3. Or open a second map, select an area, **Ctrl+C** / **Ctrl+V** between maps
+1. Open your main map → **File → Import → Import Map** to merge another map
+2. Or open two maps, select area, **Ctrl+C** / **Ctrl+V** between them
 
 ---
 
@@ -156,34 +143,47 @@ You can also copy specific areas from one map to another:
 
 ### The Problem
 
-Canary/Crystal use separate files (`monster.xml` + `npc.xml`). TFS 1.8 Downgrade uses one `world-spawn.xml`.
+Canary/Crystal use **separate files** (`monster.xml` + `npc.xml`). TFS 1.8 Downgrade uses **a single** `world-spawn.xml`.
 
-### Merge into One File
+You **must** merge them. This is where many people get stuck because they don't **open the XML files and read the content inside**.
 
-**Easiest method**: Give both files to an AI and ask it to merge them.
+### How to Merge — Step by Step
 
-**Manual method**: Create `world-spawn.xml` combining all `<spawn>` entries:
+> ⚠️ **Don't just rename or copy one file.** You need to take the `<spawn>` entries from **BOTH** files and combine them. Open both files in a text editor (Notepad, VS Code) and look at what's inside!
+
+**Method 1 — AI-Assisted (Easiest)**:
+1. Open both `monster.xml` and `npc.xml` in a text editor
+2. Copy content of both files
+3. Give them to an AI and ask: *"Merge these into a single `world-spawn.xml`"*
+
+**Method 2 — Manual Merge**:
+
+Open each file — you'll see `<spawn>` blocks. Create `world-spawn.xml` combining ALL of them:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <spawns>
-    <!-- From monster.xml -->
+    <!-- ===== MONSTERS (from monster.xml) ===== -->
     <spawn centerx="1000" centery="1000" centerz="7" radius="5">
         <monster name="Dragon" x="0" y="0" z="0" spawntime="60" />
     </spawn>
+    <!-- ... copy ALL <spawn> blocks from monster.xml ... -->
 
-    <!-- From npc.xml -->
+    <!-- ===== NPCs (from npc.xml) ===== -->
     <spawn centerx="1005" centery="1005" centerz="7" radius="1">
         <npc name="Rashid" x="0" y="0" z="0" />
     </spawn>
+    <!-- ... copy ALL <spawn> blocks from npc.xml ... -->
 </spawns>
 ```
 
-Place `world-spawn.xml` in your server's `data/world/` folder.
+> ⚠️ **Common mistake**: Copying only a few entries or just one file. Real spawn files have hundreds/thousands of entries. You need **EVERY** `<spawn>` block from **BOTH** files!
+
+Place `world-spawn.xml` in `data/world/`.
 
 ### Register Creatures in RME (Optional)
 
-To see creatures in RME's palette: open `%APPDATA%\RME\creatures.xml` and add entries:
+Open `%APPDATA%\RME\creatures.xml` and add:
 
 ```xml
 <creature name="Dragon" type="monster" />
@@ -196,19 +196,22 @@ To see creatures in RME's palette: open `%APPDATA%\RME\creatures.xml` and add en
 
 | Problem | Cause | Fix |
 |:---|:---|:---|
-| Items show as "?" | Item doesn't exist in 8.60 | Replace with 8.60 equivalent in RME |
+| Items show as "?" | Item doesn't exist in 8.60 | Replace with 8.60 equivalent |
 | RME crashes on import | Large/corrupted map | Try smaller portion first |
-| Wrong version after import | RME didn't set it | Ctrl+P → set to 8.6 → save again |
+| Wrong version after import | RME didn't set it | Ctrl+P → set 8.6 → save |
 | Creatures missing | Spawn file not loaded | Follow Step 5 |
 | Server crashes | Map uses ServerID | [Convert to ClientID](Map-Conversion-Tutorial-‐-ServerID-to-ClientID) first |
+| Monsters/NPCs missing | Spawn files not merged | Re-read Step 5 — open the XML! |
 
 ---
 
 ## 📌 Important Notes
 
-> 🟢 **You do NOT need to manually convert** from 11.x/12.x/13.x to 8.60. Import does it automatically!
+> 🟢 **No manual version conversion needed!** Create empty 8.60 map + import = automatic conversion.
 
-> 🟢 **Both OTCv8 and CipSoft SPR/DAT work.** No difference in results.
+> 🟢 **OTCv8 and CipSoft SPR/DAT both work identically.** Use whichever you have.
+
+> 🟢 **Read your XML files!** When merging spawns, open the files and look inside. Most problems come from not understanding the contents.
 
 - 🔴 Modern items (post-8.60) won't display
 - 🔴 Custom sprites from modern servers need to be added to your 8.60 client
@@ -218,13 +221,11 @@ To see creatures in RME's palette: open `%APPDATA%\RME\creatures.xml` and add en
 
 ## 📦 Quick Summary (TL;DR)
 
-1. Open RME → select SPR/DAT (OTCv8 or CipSoft) → uncheck signatures → version 8.60
-2. **File → New** (empty 8.60 map)
-3. **File → Import → Import Map** → select your .otbm
-4. Wait (ignore errors)
-5. **Ctrl+P** → confirm version 8.6
-6. **Save As** → done!
-7. Spawns: merge monster.xml + npc.xml into one file
+1. Open RME → SPR/DAT (OTCv8 or CipSoft) → uncheck signatures → version 8.60
+2. **File → New** (empty 8.60 map) ← _sets target version_
+3. **File → Import → Import Map** → your .otbm ← _auto-converts to 8.60!_
+4. Wait (ignore errors) → **Ctrl+P** confirm 8.6 → **Save As** → done!
+5. Spawns: **open** both XMLs, **read content**, merge ALL `<spawn>` entries into `world-spawn.xml`
 
 ---
 

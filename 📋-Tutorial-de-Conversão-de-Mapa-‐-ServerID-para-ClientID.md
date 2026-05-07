@@ -10,12 +10,12 @@
 
 | Sua Situação | O que Fazer |
 |:---|:---|
-| Mapa custom (você criou, só terreno) | **Pule este tutorial.** Vá direto para [Importar Mapas](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60) |
+| Mapa custom (você criou, só terreno) | **Pule este tutorial.** Vá para [Importar Mapas](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60) |
 | Mapa feito no RME-CLIENTID | **Pule este tutorial.** Já é ClientID — só importar |
 | Mapa do Canary/Crystal/TFS usando ServerID | ✅ **Use este tutorial** para converter, depois importe |
-| Mapa de TFS/OTServ padrão | ✅ **Use este tutorial** se os itens ficarem errados após importar |
+| Itens ficaram errados/invisíveis após importar | ✅ **Use este tutorial** — seu mapa provavelmente usa ServerID |
 
-> 💡 **Teste simples**: Importe seu mapa primeiro. Se os itens aparecerem corretamente → você não precisa converter. Se os itens ficarem errados/invisíveis → volte aqui e converta.
+> 💡 **Teste rápido**: Importe seu mapa primeiro. Itens corretos → não precisa converter. Itens errados/invisíveis → volte aqui e converta.
 
 ---
 
@@ -67,7 +67,7 @@ A forma mais rápida de converter seu mapa.
 ### ⚠️ Limitações
 
 - ~1% dos tiles podem converter incorretamente
-- Sempre revise seu mapa após a conversão, especialmente: spawns, baús de quest, teleportes, itens custom
+- Sempre revise após a conversão: spawns, baús de quest, teleportes, itens custom
 
 ---
 
@@ -98,13 +98,15 @@ Converta diretamente pelo editor de mapa.
 
 ## 📥 Após Converter — Importar para 8.60
 
-Após converter seu mapa de ServerID para ClientID, você ainda precisa **importá-lo** em um novo mapa 8.60:
+Após converter ServerID → ClientID, você ainda precisa **importá-lo** em um novo mapa 8.60:
 
 👉 **Siga o [Tutorial de Importação de Mapas para RME 8.60](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60)**
 
-O fluxo completo é:
+> 💡 **Lembre-se**: Quando você cria um mapa vazio em 8.60 e importa nele, a conversão de versão acontece automaticamente. Você só precisou deste tutorial para a conversão ServerID→ClientID — o downgrade de versão é feito automaticamente pela importação!
+
+O fluxo completo:
 1. Converter ServerID → ClientID (este tutorial)
-2. Importar no mapa 8.60 (tutorial de importação)
+2. Importar no mapa 8.60 (tutorial de importação — converte versão automaticamente!)
 3. Salvar e usar
 
 ---
@@ -130,8 +132,8 @@ Após converter, verifique:
 |:---|:---|:---|
 | Itens aparecem como "?" | ID não existe no `.dat` do 8.60 | Substitua por item válido no RME-CLIENTID |
 | Server crasheia ao carregar | Mapa ainda tem ServerID | Reconverta e use o arquivo convertido |
-| Monstros não spawnam | XML de spawn com referências erradas | Verifique se nomes dos monstros batem com `data/monsters/` |
-| Itens de quest errados | Conteúdo de containers não foi convertido | Verifique manualmente no RME-CLIENTID |
+| Monstros não spawnam | XML de spawn com referências erradas | Verifique se nomes batem com `data/monsters/` |
+| Itens de quest errados | Conteúdo de containers não convertido | Verifique manualmente no RME-CLIENTID |
 
 ---
 

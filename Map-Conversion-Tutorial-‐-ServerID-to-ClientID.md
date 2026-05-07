@@ -10,12 +10,12 @@
 
 | Your Situation | What to Do |
 |:---|:---|
-| Custom map (you built it, only terrain) | **Skip this tutorial.** Go directly to [Importing Maps](Importing-Canary-Crystal-Maps-to-RME-8.60) |
-| Map made in RME-CLIENTID | **Skip this tutorial.** Already ClientID — just import |
+| Custom map (you built it, only terrain) | **Skip this.** Go to [Importing Maps](Importing-Canary-Crystal-Maps-to-RME-8.60) |
+| Map made in RME-CLIENTID | **Skip this.** Already ClientID — just import |
 | Map from Canary/Crystal/TFS using ServerID | ✅ **Use this tutorial** to convert, then import |
-| Map from standard TFS/OTServ | ✅ **Use this tutorial** if items look wrong after importing |
+| Items look wrong/invisible after importing | ✅ **Use this tutorial** — your map likely uses ServerID |
 
-> 💡 **Simple test**: Import your map first. If items appear correctly → you don't need conversion. If items are wrong/invisible → come back here and convert.
+> 💡 **Quick test**: Import your map first. Items look correct → no conversion needed. Items are wrong/invisible → come back here and convert.
 
 ---
 
@@ -67,7 +67,7 @@ The fastest way to convert your map.
 ### ⚠️ Limitations
 
 - ~1% of tiles may convert incorrectly
-- Always review your map after conversion, especially: spawns, quest chests, teleports, custom items
+- Always review after conversion: spawns, quest chests, teleports, custom items
 
 ---
 
@@ -98,13 +98,15 @@ Convert directly through the map editor.
 
 ## 📥 After Converting — Import to 8.60
 
-After converting your map from ServerID to ClientID, you still need to **import it** into a new 8.60 map:
+After converting ServerID → ClientID, you still need to **import** into a new 8.60 map:
 
 👉 **Follow the [Importing Maps to RME 8.60](Importing-Canary-Crystal-Maps-to-RME-8.60) tutorial**
 
-The full workflow is:
+> 💡 **Remember**: When you create a new empty 8.60 map and import into it, the version conversion happens automatically. You only needed this tutorial for the ServerID→ClientID conversion — the version downgrade is handled by the import!
+
+The full workflow:
 1. Convert ServerID → ClientID (this tutorial)
-2. Import into 8.60 map (import tutorial)
+2. Import into 8.60 map (import tutorial — auto-converts version!)
 3. Save and use
 
 ---
