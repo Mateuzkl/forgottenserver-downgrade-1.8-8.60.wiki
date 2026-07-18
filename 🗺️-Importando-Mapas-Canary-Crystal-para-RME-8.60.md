@@ -1,8 +1,8 @@
 # 🗺️ Importando Mapas Canary ou Crystal para TFS 1.8 / 8.60
 
-> Use o **RME-ZONES** para rebaixar o mapa e exportar o formato correto de spawn. Não é necessário usar o conversor externo do OTLand nem mesclar XML manualmente.
+> Use o **NexaMap Editor** para rebaixar o mapa e exportar o formato correto de spawn. Não é necessário usar o conversor externo do OTLand nem mesclar XML manualmente.
 
-## O que o RME-ZONES faz
+## O que o NexaMap Editor faz
 
 | Formato de destino | Arquivos de spawn | Quando usar |
 |---|---|---|
@@ -14,7 +14,7 @@ A janela **Spawn format for Save As** mostra o formato de origem, formato de des
 ## Antes de começar
 
 1. Faça backup do `.otbm` e dos arquivos de spawn originais.
-2. Baixe o [Skyyzyy/RME-ZONES](https://github.com/Skyyzyy/RME-ZONES).
+2. Baixe o [Mateuzkl/NexaMap-Editor](https://github.com/Mateuzkl/NexaMap-Editor).
 3. Separe os arquivos `.spr` e `.dat` usados pelo seu client 8.60.
 4. Nas preferências do RME, selecione esses arquivos, desmarque **Check File Signatures** ao usar assets modificados e escolha a versão **8.60**.
 
@@ -85,6 +85,6 @@ Novo mapa 8.60 → Importar OTBM → Revisar mapa → Save As
 
 ## Recursos
 
-- [Baixar RME-ZONES](https://github.com/Skyyzyy/RME-ZONES)
+- [Baixar NexaMap Editor](https://github.com/Mateuzkl/NexaMap-Editor)
 - [Código do TFS 1.8 Downgrade](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60)
 - [Guia em inglês](Importing-Canary-Crystal-Maps-to-RME-8.60)

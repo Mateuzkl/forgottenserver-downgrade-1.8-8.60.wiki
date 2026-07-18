@@ -14,8 +14,8 @@ Technical documentation and tutorials for **TFS 1.8 Downgrade (protocol 8.60)**.
 
 | 📚 Tutorials | 🧠 Development | 🔗 External |
 |:---|:---|:---|
-| [🗺️ Import Canary/Crystal Maps with RME-ZONES](Importing-Canary-Crystal-Maps-to-RME-8.60) | [📝 Official To-Do List](Official-To‐Do-List) | [📦 Source Code](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60) |
-| [🇧🇷 Importar Mapas Canary/Crystal com RME-ZONES](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60) | [🐛 Technical Audit](Official-To‐Do-List#-smart-pointer-audit) | [⬇️ RME-ZONES](https://github.com/Skyyzyy/RME-ZONES) |
+| [🗺️ Import Canary/Crystal Maps with NexaMap Editor](Importing-Canary-Crystal-Maps-to-RME-8.60) | [📝 Official To-Do List](Official-To‐Do-List) | [📦 Source Code](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60) |
+| [🇧🇷 Importar Mapas Canary/Crystal com NexaMap Editor](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60) | [🐛 Technical Audit](Official-To‐Do-List#-smart-pointer-audit) | [⬇️ NexaMap Editor](https://github.com/Mateuzkl/NexaMap-Editor) |
 | [📜 RevScript System Guide](RevScript-System-Complete-Guide) | [📊 Codebase State](Official-To‐Do-List#-codebase-state) | |
 | [🇧🇷 Guia Sistema RevScript](📜-Sistema-RevScript-Guia-Completo) | | |
 | [🇬🇧 NPC RevScript System](Complete-Tutorial-‐-RevScript-System-for-NPCs) | | |
@@ -36,7 +36,7 @@ A modern TFS 1.8 engine adapted to protocol **8.60**, with ClientID-native conte
 ### ✨ Highlights
 
 - **ClientID-native content:** item IDs stay consistent across the client, maps, Lua, and database records.
-- **RME-ZONES workflow:** downgrade maps and export TFS or Canary/Crystal spawn formats directly from the editor.
+- **NexaMap Editor workflow:** downgrade maps and export TFS or Canary/Crystal spawn formats directly from the editor.
 - **Crystal NPC compatibility:** RevScript NPC folders and subfolders under `data/npc/` load automatically, except `lib/`.
 - **Modern runtime:** C++23 and Lua 5.5.
 - **Diagnostics:** ASAN, Valgrind, profiling, and automated build workflows.

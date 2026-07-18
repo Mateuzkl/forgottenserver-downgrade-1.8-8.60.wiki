@@ -11,8 +11,8 @@
 
 ### 📚 Tutorials
 
-- [🗺️ **Import Maps with RME-ZONES**](Importing-Canary-Crystal-Maps-to-RME-8.60)
-- [🇧🇷 **Importar Mapas com RME-ZONES**](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60)
+- [🗺️ **Import Maps with NexaMap Editor**](Importing-Canary-Crystal-Maps-to-RME-8.60)
+- [🇧🇷 **Importar Mapas com NexaMap Editor**](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60)
 - [📜 **RevScript System Guide**](RevScript-System-Complete-Guide)
 - [🇧🇷 **Guia Sistema RevScript**](📜-Sistema-RevScript-Guia-Completo)
 - [🇬🇧 **NPC RevScript**](Complete-Tutorial-‐-RevScript-System-for-NPCs)
@@ -23,7 +23,7 @@
 ### 🔗 Quick Links
 
 - [📦 **Source Repo**](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60)
-- [⬇️ **Download RME-ZONES**](https://github.com/Skyyzyy/RME-ZONES)
+- [⬇️ **Download NexaMap Editor**](https://github.com/Mateuzkl/NexaMap-Editor)
 
 ---
 
