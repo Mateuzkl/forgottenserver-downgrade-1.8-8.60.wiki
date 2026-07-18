@@ -4,7 +4,7 @@
 
 ## 🚀 Welcome to the Official Wiki
 
-This wiki is the central hub for all technical documentation, tutorials, and development tracking for the **TFS 1.8 Downgrade (8.60)** project.
+Technical documentation and tutorials for **TFS 1.8 Downgrade (protocol 8.60)**.
 
 ---
 
@@ -13,15 +13,13 @@ This wiki is the central hub for all technical documentation, tutorials, and dev
 <div align="center">
 
 | 📚 Tutorials | 🧠 Development | 🔗 External |
-| :--- | :--- | :--- |
-| [🗺️ Map Conversion (ServerID → ClientID)](Map-Conversion-Tutorial-‐-ServerID-to-ClientID) | [📝 Official To-Do List](Official-To‐Do-List) | [📦 Source Code](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60) |
-| [🇧🇷 Conversão de Mapa (ServerID → ClientID)](📋-Tutorial-de-Conversão-de-Mapa-‐-ServerID-para-ClientID) | [🐛 Technical Audit](Official-To‐Do-List#-smart-pointer-audit) | [⬇️ RME ClientID](https://github.com/Mateuzkl/RME-CLIENTID) |
-| [🗺️ Importing Any Map to RME 8.60](Importing-Canary-Crystal-Maps-to-RME-8.60) | [📊 Codebase State](Official-To‐Do-List#-codebase-state) | [📱 Client Updater](https://github.com/Mateuzkl/Client_Mout_Updater) |
-| [🇧🇷 Importar Qualquer Mapa para RME 8.60](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60) | | |
-| [📜 RevScript System Guide](RevScript-System-Complete-Guide) | | |
+|:---|:---|:---|
+| [🗺️ Import Canary/Crystal Maps with RME-ZONES](Importing-Canary-Crystal-Maps-to-RME-8.60) | [📝 Official To-Do List](Official-To‐Do-List) | [📦 Source Code](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60) |
+| [🇧🇷 Importar Mapas Canary/Crystal com RME-ZONES](🗺️-Importando-Mapas-Canary-Crystal-para-RME-8.60) | [🐛 Technical Audit](Official-To‐Do-List#-smart-pointer-audit) | [⬇️ RME-ZONES](https://github.com/Skyyzyy/RME-ZONES) |
+| [📜 RevScript System Guide](RevScript-System-Complete-Guide) | [📊 Codebase State](Official-To‐Do-List#-codebase-state) | |
 | [🇧🇷 Guia Sistema RevScript](📜-Sistema-RevScript-Guia-Completo) | | |
 | [🇬🇧 NPC RevScript System](Complete-Tutorial-‐-RevScript-System-for-NPCs) | | |
-| [🇧🇷 Tutorial NPCs (PT-BR)](📚-Tutorial-Completo-‐-NPCs-RevScript-System) | | |
+| [🇧🇷 Tutorial NPCs](📚-Tutorial-Completo-‐-NPCs-RevScript-System) | | |
 | [Final Smart Pointer + Crystal NPC Audit](Final-Smart-Pointer-and-Crystal-NPC-Audit) | [Auditoria Final Smart Pointer + NPC Crystal](Auditoria-Final-Smart-Pointer-e-NPC-Crystal) | |
 
 </div>
@@ -30,23 +28,15 @@ This wiki is the central hub for all technical documentation, tutorials, and dev
 
 ### 🧬 Project Overview
 
-This is a **custom modified version** of The Forgotten Server, downgraded to protocol **8.60** but running on the modern **TFS 1.8** engine. It includes numerous exclusive systems and improvements not found in any standard TFS fork.
+A modern TFS 1.8 engine adapted to protocol **8.60**, with ClientID-native content and additional server systems.
 
 > [!TIP]
-> Use the **Sidebar** on the right (or bottom on mobile) to quickly navigate between pages.
+> Use the sidebar to navigate between guides.
 
----
+### ✨ Highlights
 
-<div align="center">
-  <h3>✨ Top Tier Features</h3>
-</div>
-
-- **ClientID Only**: No more ServerID/ClientID mismatches.
-- **Smart Pointer Audit**: Fully RAII compliant for maximum stability.
-- **Crystal NPC Compatibility**: RevScript NPC folders, renamed folders, and subfolders under `data/npc/` load automatically, except `lib/`.
-- **Definitive Valgrind Workflow**: `tools/run-valgrind.sh` runs the full memcheck profile and writes `valgrind-definitive.log`.
-- **Modern Lua**: Powered by Lua 5.4.
-- **Custom Forge System**: Advanced item progression.
-- **AutoLoot & Reward Chests**: Built-in high-performance systems.
-
----
+- **ClientID-native content:** item IDs stay consistent across the client, maps, Lua, and database records.
+- **RME-ZONES workflow:** downgrade maps and export TFS or Canary/Crystal spawn formats directly from the editor.
+- **Crystal NPC compatibility:** RevScript NPC folders and subfolders under `data/npc/` load automatically, except `lib/`.
+- **Modern runtime:** C++23 and Lua 5.5.
+- **Diagnostics:** ASAN, Valgrind, profiling, and automated build workflows.

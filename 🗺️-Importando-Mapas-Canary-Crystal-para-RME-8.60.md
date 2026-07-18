@@ -1,248 +1,90 @@
-# 🗺️ Importando Qualquer Mapa para o RME 8.60
+# 🗺️ Importando Mapas Canary ou Crystal para TFS 1.8 / 8.60
 
-> **Guia completo para importar mapas de qualquer fonte (Canary, Crystal, custom ou qualquer servidor OT) para o RME e usar com TFS 1.8 Downgrade 8.60**
+> Use o **RME-ZONES** para rebaixar o mapa e exportar o formato correto de spawn. Não é necessário usar o conversor externo do OTLand nem mesclar XML manualmente.
 
----
+## O que o RME-ZONES faz
 
-## 🚀 O Atalho #1 Que a Maioria Não Percebe
+| Formato de destino | Arquivos de spawn | Quando usar |
+|---|---|---|
+| **TFS 1.8 / protocolo 8.60** | Um único `*-spawn.xml` com monstros e NPCs | Este servidor |
+| **Canary / Crystal 11.x** | Arquivos separados `*-monster.xml` e `*-npc.xml` | Projetos Canary ou Crystal |
 
-> ⚠️ **LEIA ISSO PRIMEIRO — vai te poupar HORAS de trabalho!**
->
-> Quando você cria um **mapa novo vazio** na versão 8.60 no RME e depois **importa** seu mapa nele, **a importação converte automaticamente a versão para 8.60**.
->
-> - ✅ Mapa da versão 12.x? **Convertido automaticamente para 8.60** na importação
-> - ✅ Mapa da versão 13.x? **Convertido automaticamente para 8.60** na importação
-> - ✅ Mapa da versão 10.x? **Convertido automaticamente para 8.60** na importação
->
-> **Você NÃO precisa converter a versão manualmente.** Esse único passo substitui ferramentas externas de conversão e múltiplas etapas intermediárias.
+A janela **Spawn format for Save As** mostra o formato de origem, formato de destino, pasta, nomes dos arquivos e um resumo com a quantidade de áreas de spawn, monstros e NPCs. O RME reabre e compara o XML gerado antes de aceitar a operação.
 
----
+## Antes de começar
 
-## ❓ Qual Tutorial Você Precisa?
+1. Faça backup do `.otbm` e dos arquivos de spawn originais.
+2. Baixe o [Skyyzyy/RME-ZONES](https://github.com/Skyyzyy/RME-ZONES).
+3. Separe os arquivos `.spr` e `.dat` usados pelo seu client 8.60.
+4. Nas preferências do RME, selecione esses arquivos, desmarque **Check File Signatures** ao usar assets modificados e escolha a versão **8.60**.
 
-```
- ┌──────────────────────────────────────────────┐
- │      Seu mapa usa ServerID?                  │
- └──────────────┬───────────────┬───────────────┘
-              SIM              NÃO (ou não sabe)
-                │              │
-                ▼              ▼
- ┌──────────────────┐  ┌──────────────────────────┐
- │ PRIMEIRO:        │  │ Vá direto pro Passo 1    │
- │ Converter        │  │ DESTE tutorial.          │
- │ ServerID→ClientID│  │                          │
- │                  │  │ A importação converte    │
- │ Veja: Tutorial   │  │ a versão                │
- │ de Conversão     │  │ automaticamente!         │
- └──────────────────┘  └──────────────────────────┘
-```
+## Passo 1 — Importar e rebaixar o mapa
 
-### Como saber se meu mapa usa ServerID?
+1. Vá em **File → New** e crie um mapa vazio na versão **8.60**.
+2. Vá em **File → Import → Import Map**.
+3. Selecione o `.otbm` do Canary, Crystal ou outro servidor.
+4. Aguarde a importação e revise itens ausentes ou substituídos.
+5. Abra **Map Properties** e confirme que a versão de destino é **8.60**.
 
-- **Mapa custom** (você criou) → Não usa ServerID. Importe direto.
-- **Canary, Crystal, TFS moderno** → Pode usar ServerID. Se os itens ficarem errados, [converta primeiro](📋-Tutorial-de-Conversão-de-Mapa-‐-ServerID-para-ClientID).
-- **Feito no RME-CLIENTID** → Já é ClientID. Importe direto.
+> Itens ou sprites que não existem nos assets 8.60 não podem ser convertidos automaticamente. Substitua por equivalentes 8.60 ou adicione os assets custom necessários.
 
----
+## Passo 2 — Salvar no formato TFS 8.60
 
-## 📋 Visão Geral
+1. Vá em **File → Save As**.
+2. Na janela **Spawn format for Save As**, escolha:
+   - **Target format:** `TFS 1.8 / protocol 8.60 (one *-spawn.xml)`
+   - **Destination:** a pasta onde os arquivos serão gerados
+   - **TFS filename:** por exemplo, `world-spawn.xml`
+3. Confira no resumo a quantidade de áreas, monstros e NPCs.
+4. Confirme a operação.
 
-Funciona para **qualquer mapa .otbm**: Canary, Crystal, OTServBR, qualquer fork TFS, mapas custom, qualquer versão de client (10.x–13.x).
+Neste repositório, coloque os arquivos gerados em `data/world/` com nomes correspondentes:
 
-### O que você vai precisar:
-
-- ✅ RME com suporte a ClientID (RME-CLIENTID do Mateuzkl **ou** RME do Marcelo)
-- ✅ Arquivos SPR/DAT — do **OTCv8 ou CipSoft** (ambos funcionam!)
-- ✅ Seu mapa fonte (arquivo `.otbm`)
-
----
-
-## 🔧 Passo 1 — Baixar e Preparar o RME
-
-### 1.1 Baixar um RME Compatível
-
-| Opção | Link |
-|:---|:---|
-| **RME-CLIENTID** (Mateuzkl) | [GitHub Releases](https://github.com/Mateuzkl/RME-CLIENTID/releases) |
-| **RME do Marcelo** | Procure no OTLand ou canais da comunidade |
-
-Extraia todos os arquivos para uma pasta (ex: `C:\RME-CLIENTID\`).
-
-### 1.2 Pegar os Arquivos SPR e DAT
-
-> 💡 **SPR/DAT do OTCv8 e do CipSoft produzem resultados idênticos.** Tem **zero diferença** — use o que você já tiver. Não complique nessa etapa.
-
-| Fonte | Onde pegar |
-|:---|:---|
-| **OTCv8 Classic** | `.spr` e `.dat` da pasta do seu OTCv8 |
-| **CipSoft 8.60** | [Client-cip-8.60-with-DLL-Mount](https://github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount) |
-
-Escolha um, pegue os dois arquivos, pronto.
-
----
-
-## ⚙️ Passo 2 — Configurar o RME
-
-1. Abra o `RME.exe`
-2. **Preferences** → selecione seus arquivos **SPR** e **DAT**
-3. **Desmarque** `Check File Signatures` ← **Obrigatório!**
-4. Defina **Client Version** como `8.60`
-5. **Apply** → **OK**
-
-```
-Preferences
-├── SPR File: [seu arquivo .spr]
-├── DAT File: [seu arquivo .dat]
-├── ☐ Check File Signatures  ← DESMARQUE ISSO!
-├── Client Version: 8.60
-└── [Apply] [OK]
+```text
+data/world/world.otbm
+data/world/world-spawn.xml
 ```
 
-> 🔴 Se você não desmarcar "Check File Signatures", o RME vai rejeitar seus arquivos!
+O formato TFS já reúne monstros e NPCs no mesmo XML. Não renomeie apenas um arquivo do Canary/Crystal e não faça a mesclagem manual.
 
----
+## Exportar de volta para Canary ou Crystal
 
-## 📥 Passo 3 — Criar Mapa Novo e Importar
+Use **File → Save As** e escolha:
 
-### 3.1 Criar um Mapa Vazio
-
-**File → New** — cria um mapa vazio na versão 8.60.
-
-> ⚠️ **Esse é o passo mágico!** Ao criar um mapa novo em 8.60, você define a versão de destino. Quando você importar QUALQUER mapa nele, o RME **converte tudo para 8.60 automaticamente**. Sem ferramentas externas, sem etapas intermediárias. Esse atalho sozinho te poupa de ficar convertendo entre versões uma por uma.
-
-### 3.2 Importar Seu Mapa
-
-1. **File → Import → Import Map**
-2. Selecione seu arquivo `.otbm` (de qualquer fonte)
-3. Clique em **Open**
-
-### 3.3 Aguardar a Importação
-
-- ⏱️ Leva **1-5 minutos** dependendo do tamanho
-- ⚠️ **Janelas de erro podem aparecer** — clique **OK** em cada uma
-- 🔄 NÃO feche o RME enquanto importa!
-
-> 💡 Os erros são normais — itens de versões mais novas que não existem no 8.60 são pulados.
-
----
-
-## ✅ Passo 4 — Verificar e Salvar
-
-1. **Ctrl + P** (Propriedades do Mapa) → confirme que a versão é **8.6**
-2. **File → Save As** (ou **Ctrl + Alt + S**) → nomeie (ex: `world.otbm`) → **Save**
-
-> ✅ **Pronto!** Seu mapa está salvo no formato 8.60!
-
----
-
-## 🗺️ Copiar Partes de Outro Mapa
-
-1. Abra seu mapa principal → **File → Import → Import Map** para mesclar outro
-2. Ou abra dois mapas, selecione uma área, **Ctrl+C** / **Ctrl+V** entre eles
-
----
-
-## 🐉 Passo 5 — Spawns (Monstros e NPCs)
-
-### O Problema
-
-Canary/Crystal usam **arquivos separados** (`monster.xml` + `npc.xml`). O TFS 1.8 Downgrade usa **um único** `world-spawn.xml`.
-
-Você **precisa** mesclar os dois. Aqui é onde muita gente trava porque não **abre os arquivos XML pra ler o conteúdo de dentro**.
-
-### Como Mesclar — Passo a Passo
-
-> ⚠️ **Não é só renomear ou copiar um arquivo.** Você precisa pegar as entradas `<spawn>` de **AMBOS** os arquivos e juntar tudo. Abra os dois em um editor de texto (Notepad, VS Code) e olhe o que tem dentro!
-
-**Método 1 — Com IA (Mais Fácil)**:
-1. Abra `monster.xml` e `npc.xml` em um editor de texto
-2. Copie o conteúdo de ambos
-3. Dê pra uma IA e peça: *"Mescle esses dois arquivos de spawn em um único `world-spawn.xml`"*
-
-**Método 2 — Manual**:
-
-Abra cada arquivo — você vai ver blocos `<spawn>`. Crie `world-spawn.xml` combinando TODOS:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<spawns>
-    <!-- ===== MONSTROS (do monster.xml) ===== -->
-    <spawn centerx="1000" centery="1000" centerz="7" radius="5">
-        <monster name="Dragon" x="0" y="0" z="0" spawntime="60" />
-    </spawn>
-    <!-- ... copie TODOS os blocos <spawn> do monster.xml ... -->
-
-    <!-- ===== NPCs (do npc.xml) ===== -->
-    <spawn centerx="1005" centery="1005" centerz="7" radius="1">
-        <npc name="Rashid" x="0" y="0" z="0" />
-    </spawn>
-    <!-- ... copie TODOS os blocos <spawn> do npc.xml ... -->
-</spawns>
+```text
+Canary / Crystal 11.x (separate *-monster.xml and *-npc.xml)
 ```
 
-> ⚠️ **Erro comum**: Copiar só algumas entradas ou só um arquivo. Arquivos de spawn reais têm centenas/milhares de entradas. Você precisa de **TODOS** os blocos `<spawn>` de **AMBOS** os arquivos!
+Defina separadamente os nomes dos arquivos de monstros e NPCs. O campo do arquivo TFS fica desativado nesse formato.
 
-Coloque o `world-spawn.xml` em `data/world/`.
+## Checklist de verificação
 
-### Registrar Criaturas no RME (Opcional)
+- [ ] O mapa abre como versão 8.60.
+- [ ] O resumo mostra as quantidades esperadas de monstros e NPCs.
+- [ ] O `world-spawn.xml` contém entradas `<monster>` e `<npc>`.
+- [ ] Os nomes das criaturas existem nos arquivos do servidor.
+- [ ] Teleportes, portas, itens de quest, ActionIDs e UniqueIDs continuam corretos.
+- [ ] O servidor carrega o mapa sem erros de item ou criatura ausente.
 
-Abra `%APPDATA%\RME\creatures.xml` e adicione:
+## Solução de problemas
 
-```xml
-<creature name="Dragon" type="monster" />
-<creature name="Rashid" type="npc" />
+| Problema | Solução |
+|---|---|
+| Itens aparecem como `?` | O item não existe nos assets 8.60; substitua ou adicione a sprite/definição custom |
+| Foram gerados XMLs separados | Salve novamente escolhendo **TFS 1.8 / protocol 8.60** |
+| Monstros ou NPCs não aparecem | Confira o resumo, destino, nomes dos arquivos e nomes das criaturas |
+| O mapa continua em uma versão nova | Importe em um mapa vazio 8.60 antes de salvar |
+| O XML gerado foi rejeitado | Corrija os dados de spawn informados e tente novamente; o RME valida o XML gerado |
+
+## Resumo rápido
+
+```text
+Novo mapa 8.60 → Importar OTBM → Revisar mapa → Save As
+→ Destino: TFS 1.8 / protocolo 8.60 → world-spawn.xml → Testar servidor
 ```
 
----
+## Recursos
 
-## 🛠️ Solução de Problemas
-
-| Problema | Causa | Solução |
-|:---|:---|:---|
-| Itens aparecem como "?" | Item não existe no 8.60 | Substitua por equivalente 8.60 |
-| RME trava na importação | Mapa grande/corrompido | Tente parte menor |
-| Versão errada após importar | RME não definiu | Ctrl+P → defina 8.6 → salve |
-| Criaturas não aparecem | Spawn não carregado | Siga o Passo 5 |
-| Server crasheia | Mapa usa ServerID | [Converta para ClientID](📋-Tutorial-de-Conversão-de-Mapa-‐-ServerID-para-ClientID) primeiro |
-| Monstros/NPCs sumiram | Spawns não mesclados | Releia o Passo 5 — abra os XMLs! |
-
----
-
-## 📌 Notas Importantes
-
-> 🟢 **Não precisa converter versão manualmente!** Criar mapa vazio 8.60 + importar = conversão automática.
-
-> 🟢 **SPR/DAT do OTCv8 e CipSoft são idênticos.** Use o que tiver.
-
-> 🟢 **Leia seus arquivos XML!** Na hora de mesclar spawns, abra os arquivos e olhe o conteúdo. A maioria dos problemas vem de não entender o que tem dentro.
-
-- 🔴 Itens modernos (pós-8.60) não vão aparecer
-- 🔴 Sprites custom de servers modernos precisam ser adicionadas ao client 8.60
-- 🟢 Terreno e estruturas importam sem problemas
-
----
-
-## 📦 Resumo Rápido (TL;DR)
-
-1. Abrir RME → SPR/DAT (OTCv8 ou CipSoft) → desmarcar signatures → versão 8.60
-2. **File → New** (mapa vazio 8.60) ← _define a versão de destino_
-3. **File → Import → Import Map** → seu .otbm ← _converte automaticamente!_
-4. Esperar (ignorar erros) → **Ctrl+P** confirmar 8.6 → **Save As** → pronto!
-5. Spawns: **abra** os dois XMLs, **leia o conteúdo**, mescle TODOS os `<spawn>` em `world-spawn.xml`
-
----
-
-## 🔗 Recursos
-
-- **RME-CLIENTID**: [github.com/Mateuzkl/RME-CLIENTID](https://github.com/Mateuzkl/RME-CLIENTID)
-- **Cliente CipSoft**: [github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount](https://github.com/Mateuzkl/Client-cip-8.60-with-DLL-Mount)
-- **TFS 1.8 Downgrade**: [github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60)
-- **ServerID → ClientID**: [Tutorial de Conversão](📋-Tutorial-de-Conversão-de-Mapa-‐-ServerID-para-ClientID)
-
----
-
-<div align="center">
-
-**Feito com 💜 por [Mateuzkl](https://github.com/Mateuzkl)**
-
-</div>
+- [Baixar RME-ZONES](https://github.com/Skyyzyy/RME-ZONES)
+- [Código do TFS 1.8 Downgrade](https://github.com/Mateuzkl/forgottenserver-downgrade-1.8-8.60)
+- [Guia em inglês](Importing-Canary-Crystal-Maps-to-RME-8.60)
